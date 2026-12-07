@@ -1,0 +1,151 @@
+import { Fragment, useState } from 'react';
+import { useStore } from '../store';
+import { ALL_UNITS, getLesson, isPro } from '../lib/content';
+import { lessonStatus, unitProgress, type LessonStatus } from '../lib/engine';
+import { Icon } from '../components/Icon';
+import { UnitArt } from '../components/UnitArt';
+import { Sheet } from '../components/Sheet';
+import { Bar } from '../components/Bits';
+
+const SECTIONS: Record<string, { n: number; title: string; text: string }> = {
+  basics: { n: 1, title: 'Fundamentos', text: 'Do zero: cumprimentos, alfabeto, números, cores, pronomes, artigos e plural, verbo to be, perguntas, comidas, restaurante, cozinha, roupas, compras, dinheiro, família, meu e seu, descrever pessoas, sentimentos, casa, there is, preposições, tarefas de casa, animais, corpo, saúde, opostos, escola, profissões, cidade, direções, transporte, viagem, clima, natureza, hobbies, esportes, can e can’t, dias, horas, rotina, cuidados pessoais, meses, aniversários e o passado simples.' },
+  A1: { n: 2, title: 'Primeiros passos', text: 'Apresentar-se, falar da família e da casa, fazer compras e pedir comida.' },
+  A2: { n: 3, title: 'No dia a dia', text: 'Cidade e viagens, tempo livre, clima e restaurantes.' },
+  B1: { n: 4, title: 'Conversas de verdade', text: 'Contar histórias, dar opinião e falar de filmes, música e livros.' },
+  B2: { n: 5, title: 'Com naturalidade', text: 'Bem-estar, culturas, hipóteses e arrependimentos, e problemas do dia a dia.' },
+};
+
+const STATUS_TEXT: Record<LessonStatus, string> = {
+  done: 'Concluída',
+  next: 'Próxima',
+  open: 'Disponível',
+  locked: 'Bloqueada',
+};
+
+export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) {
+  const { state } = useStore();
+  const [openId, setOpenId] = useState<string | null>(null);
+  const open = openId ? getLesson(openId) : null;
+  const openStatus = openId ? lessonStatus(state, openId) : null;
+
+  return (
+    <div className="screen map">
+      <header className="page-head">
+        <h1 className="display">Sua trilha</h1>
+        <p className="muted">Cinco seções, do alfabeto ao inglês com naturalidade.</p>
+      </header>
+
+      {ALL_UNITS.map((unit, ui) => {
+        if (isPro(unit) && !state.prefs.workTheme) return null;
+        const prog = unitProgress(state, unit.id);
+        let coreCount = 0;
+        const firstPro = isPro(unit) && !isPro(ALL_UNITS[ui - 1]);
+        const key = (u: (typeof ALL_UNITS)[number]) => u.section ?? u.level;
+        const section = !isPro(unit) && (ui === 0 || key(ALL_UNITS[ui - 1]) !== key(unit)) ? SECTIONS[key(unit)] : null;
+        return (
+          <Fragment key={unit.id}>
+          {section && (
+            <header className={`track-head ${ui === 0 ? 'first' : ''}`}>
+              <p className="eyebrow">
+                Seção {section.n} · {unit.section ? 'Do zero' : unit.level}
+              </p>
+              <h2 className="display">{section.title}</h2>
+              <p className="muted">{section.text}</p>
+            </header>
+          )}
+          {firstPro && (
+            <header className="track-head">
+              <p className="eyebrow">Trilha extra · opcional</p>
+              <h2 className="display">Inglês profissional</h2>
+              <p className="muted">Telefonemas, viagens, reuniões e inglês jurídico. Cada unidade abre sozinha: comece pela que fizer mais sentido hoje.</p>
+            </header>
+          )}
+          <section className={`unit unit--${unit.art}`} aria-labelledby={`${unit.id}-t`}>
+            <div className="unit-head">
+              <div>
+                <p className="eyebrow light">
+                  Unidade {ui + 1} · {isPro(unit) ? 'Profissional' : unit.section ? 'Fundamentos' : unit.level}
+                </p>
+                <h2 id={`${unit.id}-t`} className="unit-title">
+                  {unit.title}
+                </h2>
+                <p className="unit-goal">{unit.objective}</p>
+                <div className="unit-prog">
+                  <Bar value={prog.done / prog.total} label={`Progresso da unidade ${ui + 1}`} />
+                  <span>
+                    {prog.done}/{prog.total} fases
+                  </span>
+                </div>
+              </div>
+              <UnitArt art={unit.art} />
+            </div>
+
+            <ol className="path">
+              {unit.lessons.map((lesson) => {
+                if (lesson.kind === 'work' && !state.prefs.workTheme) return null;
+                const st = lessonStatus(state, lesson.id);
+                const offset = lesson.kind === 'work' ? 'side' : ['l', 'c', 'r', 'c'][coreCount++ % 4];
+                return (
+                  <li key={lesson.id} className={`node-row pos-${offset}`}>
+                    <button
+                      className={`node node--${st} ${lesson.kind === 'work' ? 'node--work' : ''}`}
+                      onClick={() => setOpenId(lesson.id)}
+                      aria-label={`${lesson.title} — ${STATUS_TEXT[st]}${lesson.kind === 'work' ? ', bônus de trabalho' : ''}`}
+                    >
+                      <span className="node-circle">
+                        <Icon
+                          name={st === 'done' ? 'check' : st === 'locked' ? 'lock' : lesson.kind === 'work' ? 'briefcase' : 'play'}
+                          size={st === 'next' ? 30 : 24}
+                        />
+                      </span>
+                      <span className="node-label">
+                        <strong>{lesson.title}</strong>
+                        <span className={`node-status s-${st}`}>
+                          {lesson.kind === 'work' ? 'Trabalho · opcional · ' : ''}
+                          {STATUS_TEXT[st]}
+                        </span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ol>
+          </section>
+          </Fragment>
+        );
+      })}
+
+      <Sheet open={!!open} onClose={() => setOpenId(null)} title={open?.lesson.title ?? ''}>
+        {open && openStatus && (
+          <>
+            <p className="eyebrow">
+              {open.unit.title} · {isPro(open.unit) ? 'Inglês profissional' : open.unit.level}
+              {open.lesson.kind === 'work' ? ' · Inglês profissional (opcional)' : ''}
+            </p>
+            <p>{open.lesson.goal}</p>
+            <p className="muted">
+              {open.lesson.exercises.length} exercícios · cerca de {Math.max(2, Math.round(open.lesson.exercises.length * 0.6))} min
+            </p>
+            {openStatus === 'locked' ? (
+              <p className="notice subtle">
+                <Icon name="lock" size={16} /> Conclua a fase anterior{isPro(open.unit) ? ' desta unidade' : ''} para liberar esta.
+              </p>
+            ) : (
+              <button
+                className="btn primary block"
+                onClick={() => {
+                  const id = open.lesson.id;
+                  setOpenId(null);
+                  onStart(id);
+                }}
+              >
+                {openStatus === 'done' ? 'Repetir fase' : 'Começar'}
+              </button>
+            )}
+            {openStatus === 'done' && <p className="muted small">Repetir também rende XP e reforça o que você aprendeu.</p>}
+          </>
+        )}
+      </Sheet>
+    </div>
+  );
+}

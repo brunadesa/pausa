@@ -1,0 +1,245 @@
+// ---------- Conteúdo ----------
+export type Level = 'A1' | 'A2' | 'B1' | 'B2';
+
+export interface Example {
+  en: string;
+  pt: string;
+}
+
+interface BaseExercise {
+  id: string;
+  /** Instrução em português, curta. */
+  instruction: string;
+  /** Explicação de 1–2 frases mostrada quando a pessoa erra. */
+  explain: string;
+  /** Exemplo parecido, mostrado junto com a explicação. */
+  example?: Example;
+  /** Variante usada na revisão (outra frase ou contexto, mesmo ponto de ensino). */
+  alt?: Exercise;
+}
+
+/** Compreensão: o que significa / o que a pessoa quer dizer. */
+export interface ChoiceExercise extends BaseExercise {
+  type: 'choice';
+  /** Frase ou texto curto em inglês (ou pergunta). */
+  prompt?: string;
+  /** Contexto opcional (placa, mensagem, e-mail). */
+  context?: string;
+  /** Pergunta sobre o contexto. */
+  question?: string;
+  options: string[];
+  /** Índice da opção correta em `options` (as opções são embaralhadas na tela). */
+  answer: number;
+}
+
+/** Vocabulário em contexto: completar a lacuna (use ___ na frase). */
+export interface FillExercise extends BaseExercise {
+  type: 'fill';
+  sentence: string;
+  translation?: string;
+  options: string[];
+  answer: number;
+}
+
+/** Montagem de frase com blocos. */
+export interface BuildExercise extends BaseExercise {
+  type: 'build';
+  /** Frase em português a ser montada em inglês. */
+  source: string;
+  /** Palavras da resposta-modelo, na ordem correta. */
+  tiles: string[];
+  /** Palavras extras para despistar. */
+  distractors?: string[];
+  /** Pontuação final da resposta-modelo (só para exibição). */
+  end?: string;
+  /** Outras respostas aceitas (texto livre, normalizado na checagem). */
+  accept?: string[];
+}
+
+/** Escrita curta. */
+export interface WriteExercise extends BaseExercise {
+  type: 'write';
+  source: string;
+  /** Resposta-modelo, exibida como correção. */
+  model: string;
+  /** Variações equivalentes aceitas. */
+  accept?: string[];
+  hint?: string;
+}
+
+/** Diálogo com escolha de resposta. */
+export interface DialogueExercise extends BaseExercise {
+  type: 'dialogue';
+  scene: string;
+  lines: { who: string; text: string }[];
+  options: string[];
+  answer: number;
+}
+
+/** Escuta (com alternativa de leitura quando não há áudio). */
+export interface ListenExercise extends BaseExercise {
+  type: 'listen';
+  audio: string;
+  question: string;
+  options: string[];
+  answer: number;
+}
+
+/** Fala: a pessoa diz a frase em voz alta e o app compara com o modelo. */
+export interface SpeakExercise extends BaseExercise {
+  type: 'speak';
+  /** Frase-modelo em inglês. */
+  text: string;
+  /** Tradução em português (no A2/B1 a pessoa vê só ela e diz em inglês). */
+  source?: string;
+  /** Outras frases aceitas. */
+  accept?: string[];
+}
+
+export type Exercise =
+  | SpeakExercise
+  | ChoiceExercise
+  | FillExercise
+  | BuildExercise
+  | WriteExercise
+  | DialogueExercise
+  | ListenExercise;
+
+export type ExerciseType = Exercise['type'];
+
+export interface Lesson {
+  id: string;
+  title: string;
+  goal: string;
+  /** core = trilha principal; work = bônus opcional de inglês profissional. */
+  kind: 'core' | 'work';
+  exercises: Exercise[];
+}
+
+export interface Unit {
+  id: string;
+  level: Level;
+  title: string;
+  objective: string;
+  /** 0 = instruções em PT; 1 = PT + EN; 2 = EN em destaque + PT. */
+  englishLevel: 0 | 1 | 2;
+  art: 'cafe' | 'city' | 'talk' | 'phone' | 'travel' | 'meeting' | 'legal' | 'people' | 'home' | 'shop' | 'fun' | 'nature' | 'food' | 'story' | 'news' | 'culture' | 'health' | 'world' | 'dream' | 'fix' | 'mood' | 'party' | 'sport' | 'money' | 'clock' | 'pets' | 'study' | 'planet' | 'wifi' | 'move' | 'friends' | 'science' | 'hello' | 'abc' | 'numbers' | 'verbs' | 'days' | 'colors' | 'family' | 'pronouns' | 'months' | 'meal' | 'clothes' | 'body' | 'house' | 'animals' | 'jobs' | 'town' | 'transport' | 'weather' | 'questions' | 'opposites' | 'routine' | 'school' | 'hobbies' | 'bag' | 'feelings' | 'medkit' | 'ball' | 'suitcase' | 'leaf' | 'articles' | 'possessive' | 'faces' | 'thereis' | 'prepositions' | 'chores' | 'can' | 'past' | 'restaurant' | 'kitchen' | 'cash' | 'care' | 'directions' | 'cake';
+  /** basics = seção Fundamentos, antes do A1 (nível A1, começa do zero). */
+  section?: 'basics';
+  /** core = trilha básica; pro = inglês profissional (unidades independentes). */
+  track?: 'core' | 'pro';
+  lessons: Lesson[];
+}
+
+// ---------- Estado salvo ----------
+export interface ReviewItem {
+  baseId: string;
+  box: number; // 0..5 (5 = dominado)
+  due: number; // timestamp
+  wrongs: number;
+  reviews: number;
+  lastWrongAt: number;
+  mastered: boolean;
+}
+
+export type SessionKind = 'lesson' | 'quick' | 'review' | 'speak';
+
+export interface SessionItem {
+  /** Id do exercício mostrado (pode ser a variante). */
+  exId: string;
+  /** Id do exercício-base (chave da revisão). */
+  baseId: string;
+  source: 'lesson' | 'review' | 'retry';
+}
+
+export interface ItemResult {
+  exId: string;
+  baseId: string;
+  source: SessionItem['source'];
+  correct: boolean;
+}
+
+export interface Pending {
+  correct: boolean;
+  /** Resposta dada (texto) — para mostrar na correção. */
+  given: string;
+  /** Resposta correta aceita que bateu, se diferente da modelo. */
+  matched?: string;
+}
+
+export interface Session {
+  id: string;
+  kind: SessionKind;
+  lessonId?: string;
+  minutes?: number;
+  items: SessionItem[];
+  index: number;
+  results: ItemResult[];
+  pending: Pending | null;
+  startedAt: number;
+}
+
+export interface SessionResult {
+  sessionId: string;
+  kind: SessionKind;
+  lessonId?: string;
+  xpEarned: number;
+  correct: number;
+  total: number;
+  perfect: boolean;
+  toReview: string[]; // baseIds
+  newAchievements: string[];
+  goalReachedNow: boolean;
+  leveledUp: boolean;
+  finishedAt: number;
+  /** XP do jogo bônus do fim da fase (quando jogado até o fim). */
+  bonusXp?: number;
+}
+
+export type View =
+  | { name: 'home' }
+  | { name: 'map' }
+  | { name: 'review' }
+  | { name: 'profile' }
+  | { name: 'session' }
+  | { name: 'result' }
+  | { name: 'bonus' }
+  | { name: 'game'; game: GameId };
+
+// ---------- Jogos ----------
+export type GameId = 'truefalse' | 'pairs' | 'category' | 'opposites';
+
+export interface GameStats {
+  /** Recorde de cada jogo (acertos em 60 segundos). */
+  best: Record<GameId, number>;
+  played: number;
+}
+
+export interface Prefs {
+  sound: boolean;
+  motion: 'system' | 'reduce' | 'full';
+  dailyGoal: number;
+  workTheme: boolean;
+  audioExercises: boolean;
+  /** Exercícios de fala com microfone (desligado: viram escrita). */
+  speaking: boolean;
+}
+
+export interface AppState {
+  version: 1;
+  onboarded: boolean;
+  startLevel: Level;
+  prefs: Prefs;
+  xp: number;
+  completedLessons: Record<string, { times: number; lastAt: number; perfect: boolean }>;
+  rewardedSessions: string[];
+  daily: Record<string, number>;
+  streak: { count: number; lastDay: string | null; best: number };
+  errors: Record<string, ReviewItem>;
+  achievements: Record<string, number>;
+  activeSession: Session | null;
+  lastResult: SessionResult | null;
+  view: View;
+  stats: { answered: number; correct: number; fixedInReview: number; sessions: number };
+  games: GameStats;
+}
