@@ -8,7 +8,7 @@ import { Sheet } from '../components/Sheet';
 import { Bar } from '../components/Bits';
 
 const SECTIONS: Record<string, { n: number; title: string; text: string }> = {
-  basics: { n: 1, title: 'Fundamentos', text: 'Do zero: cumprimentos, alfabeto, números, cores, pronomes, artigos e plural, verbo to be, perguntas, comidas, restaurante, cozinha, roupas, compras, dinheiro, família, meu e seu, descrever pessoas, sentimentos, casa, there is, preposições, tarefas de casa, animais, corpo, saúde, opostos, escola, profissões, cidade, direções, transporte, viagem, clima, natureza, hobbies, esportes, can e can’t, dias, horas, rotina, cuidados pessoais, meses, aniversários e o passado simples.' },
+  basics: { n: 1, title: 'Fundamentos', text: 'Do zero: cumprimentos, alfabeto, números, cores, pronomes, artigos e plural, verbo to be, perguntas, conhecer pessoas, comidas, restaurante, cozinha, roupas, compras, dinheiro, celular e internet, família, meu e seu, descrever pessoas, sentimentos, casa, there is, preposições, tarefas de casa, animais, corpo, saúde, opostos, comparações, escola, profissões, cidade, direções, transporte, viagem, aeroporto, clima, natureza, hobbies, filmes e música, esportes, can e can’t, dias, horas, rotina, presente simples, -ing, planos com going to, cuidados pessoais, meses, aniversários e o passado simples.' },
   A1: { n: 2, title: 'Primeiros passos', text: 'Apresentar-se, falar da família e da casa, fazer compras e pedir comida.' },
   A2: { n: 3, title: 'No dia a dia', text: 'Cidade e viagens, tempo livre, clima e restaurantes.' },
   B1: { n: 4, title: 'Conversas de verdade', text: 'Contar histórias, dar opinião e falar de filmes, música e livros.' },

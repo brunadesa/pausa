@@ -215,6 +215,14 @@ p { margin: 0 0 8px; }
 .unit--care .unit-head { background: linear-gradient(150deg, #244766, #4b7fae); }
 .unit--directions .unit-head { background: linear-gradient(150deg, #283a5e, #4d6a9a); }
 .unit--cake .unit-head { background: linear-gradient(150deg, #5e2a4c, #a24f84); }
+.unit--dodoes .unit-head { background: linear-gradient(150deg, #2b3f6e, #5672b0); }
+.unit--now .unit-head { background: linear-gradient(150deg, #1f4f4a, #3f8a80); }
+.unit--plans .unit-head { background: linear-gradient(150deg, #5a3b1f, #a06a35); }
+.unit--compare .unit-head { background: linear-gradient(150deg, #3b2a5e, #6e52a6); }
+.unit--mobile .unit-head { background: linear-gradient(150deg, #1f3f5e, #3a73a6); }
+.unit--movies .unit-head { background: linear-gradient(150deg, #4a1f2f, #8f3a56); }
+.unit--airport .unit-head { background: linear-gradient(150deg, #1f4a6e, #4a86b8); }
+.unit--meet .unit-head { background: linear-gradient(150deg, #5e3a2a, #a8684a); }
 .unit--wifi .unit-head { background: linear-gradient(150deg, #1c3566, #2f5c8c); }
 .unit--move .unit-head { background: linear-gradient(150deg, #3a2d5c, #5e4a7c); }
 .unit--friends .unit-head { background: linear-gradient(150deg, #20456e, #3a6a8c); }
