@@ -646,6 +646,81 @@ export function UnitArt({ art }: { art: Unit['art'] }) {
         <path d="M78 47h14" stroke="#14295C" strokeWidth="3.5" strokeLinecap="round" />
       </svg>
     );
+  if (art === 'ever')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="40" cy="40" r="24" fill="#FFFFFF" />
+        <path d="M24 40h32M40 18c-8 8-8 36 0 44M40 18c8 8 8 36 0 44" stroke="#6FE0BF" strokeWidth="3" fill="none" />
+        <path d="M74 50l10-22 10 22-10-6z" fill="#FFD36E" />
+        <circle cx="100" cy="24" r="4" fill="#FF7A66" />
+      </svg>
+    );
+  if (art === 'will')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M20 58l18-30 14 18 10-12 18 24z" fill="#FFFFFF" />
+        <circle cx="94" cy="24" r="12" fill="#FFD36E" />
+        <path d="M94 6v4M94 38v4M76 24h4M108 24h4" stroke="#FFD36E" strokeWidth="3" strokeLinecap="round" />
+        <rect x="8" y="62" width="104" height="4" rx="2" fill="#14295C" opacity=".25" />
+      </svg>
+    );
+  if (art === 'connect')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="26" cy="40" r="14" fill="#FFFFFF" />
+        <circle cx="94" cy="40" r="14" fill="#6FE0BF" />
+        <path d="M40 40h40" stroke="#FFD36E" strokeWidth="5" strokeLinecap="round" />
+        <circle cx="60" cy="40" r="7" fill="#FF7A66" />
+      </svg>
+    );
+  if (art === 'pharmacy')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="16" y="28" width="44" height="22" rx="11" fill="#FFFFFF" />
+        <path d="M38 28v22" stroke="#14295C" strokeOpacity=".3" strokeWidth="2" />
+        <rect x="16" y="28" width="22" height="22" rx="11" fill="#FF7A66" />
+        <path d="M84 20h12v12h12v12H96v12H84V44H72V32h12z" fill="#6FE0BF" />
+      </svg>
+    );
+  if (art === 'bank')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M60 10l40 18H20z" fill="#FFFFFF" />
+        <rect x="26" y="32" width="8" height="26" fill="#FFFFFF" />
+        <rect x="46" y="32" width="8" height="26" fill="#FFFFFF" />
+        <rect x="66" y="32" width="8" height="26" fill="#FFFFFF" />
+        <rect x="86" y="32" width="8" height="26" fill="#FFFFFF" />
+        <rect x="18" y="60" width="84" height="8" rx="2" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'delivery')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="16" y="24" width="44" height="38" rx="4" fill="#FFD36E" />
+        <path d="M16 36h44M38 24v12" stroke="#8a6040" strokeWidth="3" />
+        <path d="M72 30h20l12 14v14H72z" fill="#FFFFFF" />
+        <circle cx="80" cy="62" r="6" fill="#14295C" />
+        <circle cx="98" cy="62" r="6" fill="#14295C" />
+      </svg>
+    );
+  if (art === 'rent')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 40l26-22 26 22v26H14z" fill="#FFFFFF" />
+        <rect x="32" y="48" width="14" height="18" fill="#6FE0BF" />
+        <circle cx="88" cy="32" r="10" fill="none" stroke="#FFD36E" strokeWidth="5" />
+        <path d="M88 42v24M88 56h8M88 64h6" stroke="#FFD36E" strokeWidth="5" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'healthy')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="38" cy="44" r="20" fill="#FF7A66" />
+        <path d="M38 24c0-8 6-12 12-12-2 6-6 10-12 12z" fill="#6FE0BF" />
+        <path d="M38 24v-6" stroke="#8a6040" strokeWidth="3" strokeLinecap="round" />
+        <path d="M74 44h8l6-14 8 28 6-14h8" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
   if (art === 'cafe')
     return (
       <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
