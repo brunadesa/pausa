@@ -808,6 +808,91 @@ export function UnitArt({ art }: { art: Unit['art'] }) {
         <path d="M94 34v16M86 42h16" stroke="#FFFFFF" strokeWidth="5" strokeLinecap="round" />
       </svg>
     );
+  if (art === 'adverbs')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 30h26M8 40h30M14 50h22" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" opacity=".7" />
+        <circle cx="60" cy="40" r="16" fill="#FFD36E" />
+        <path d="M54 38h4M64 38h4M55 46c3 3 7 3 10 0" stroke="#8a6040" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M86 52c4-12 10-12 14 0s10 12 14 0" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'enough')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M22 22h24l-3 42H25z" fill="#FFFFFF" opacity=".35" />
+        <path d="M24 40h20l-1.5 24H25.5z" fill="#6FE0BF" />
+        <path d="M70 22h24l-3 42H73z" fill="#FF7A66" />
+        <path d="M66 20c4 6 10-4 14 2s10-4 16 0" stroke="#FF7A66" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M54 44h6" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'already')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="18" y="18" width="50" height="46" rx="6" fill="#FFFFFF" />
+        <path d="M26 32l5 5 9-9M26 50l5 5 9-9" stroke="#2f8a5e" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M46 33h14M46 51h14" stroke="#7a8bb8" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="92" cy="40" r="16" fill="#FFD36E" />
+        <path d="M92 31v9h7" stroke="#8a6040" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'packs')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M22 26h10v6l4 6v26H18V38l4-6z" fill="#6FE0BF" />
+        <rect x="23" y="20" width="8" height="6" rx="1" fill="#FFFFFF" />
+        <rect x="44" y="38" width="18" height="26" rx="4" fill="#FF7A66" />
+        <path d="M44 44h18M44 58h18" stroke="#FFFFFF" strokeWidth="2" />
+        <path d="M70 30l8-8h20v42H70z" fill="#FFFFFF" />
+        <path d="M78 22v8h20" stroke="#d6dcef" strokeWidth="2" fill="none" />
+        <rect x="76" y="40" width="16" height="10" rx="2" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'salon')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="30" cy="54" r="8" stroke="#FFFFFF" strokeWidth="4" fill="none" />
+        <circle cx="52" cy="54" r="8" stroke="#FFFFFF" strokeWidth="4" fill="none" />
+        <path d="M34 47l26-32M48 47L22 15" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" />
+        <rect x="82" y="34" width="12" height="30" rx="3" fill="#FF7A66" />
+        <rect x="84" y="20" width="8" height="14" rx="2" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'hotel')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 52a26 26 0 0 1 52 0z" fill="#FFD36E" />
+        <rect x="10" y="52" width="60" height="6" rx="3" fill="#FFFFFF" />
+        <circle cx="40" cy="22" r="4" fill="#FFD36E" />
+        <rect x="80" y="20" width="28" height="40" rx="4" fill="#FFFFFF" />
+        <path d="M88 32h12M88 42h12" stroke="#FF7A66" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="94" cy="52" r="3" fill="#FF7A66" />
+      </svg>
+    );
+  if (art === 'invite')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="16" y="22" width="54" height="38" rx="4" fill="#FFFFFF" />
+        <path d="M16 26l27 18 27-18" stroke="#d6dcef" strokeWidth="3" fill="none" />
+        <path d="M43 50c-6-5-8-8-5-11 2-2 5-1 5 1 0-2 3-3 5-1 3 3 1 6-5 11z" fill="#FF7A66" />
+        <path d="M86 58l8-30 8 30z" fill="#FFD36E" />
+        <circle cx="94" cy="24" r="3" fill="#6FE0BF" />
+        <circle cx="82" cy="34" r="2.5" fill="#FFFFFF" />
+        <circle cx="108" cy="40" r="2.5" fill="#FFFFFF" />
+      </svg>
+    );
+  if (art === 'laptop')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="26" y="16" width="56" height="36" rx="4" fill="#FFFFFF" />
+        <rect x="31" y="21" width="46" height="26" rx="2" fill="#14295C" opacity=".85" />
+        <path d="M16 56h76l-6 8H22z" fill="#FFFFFF" />
+        <rect x="44" y="30" width="20" height="12" rx="2" fill="#FFD36E" />
+        <path d="M49 30v-3a5 5 0 0 1 10 0v3" stroke="#FFD36E" strokeWidth="3" fill="none" />
+        <circle cx="100" cy="30" r="8" fill="#6FE0BF" />
+      </svg>
+    );
   if (art === 'cafe')
     return (
       <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
