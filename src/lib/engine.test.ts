@@ -44,11 +44,11 @@ function playLesson(s: AppState, lessonId: string, now: number, wrongAt: number[
 }
 
 describe('conteúdo', () => {
-  it('tem a trilha completa (5 seções, 111 unidades) com lições completas', () => {
-    expect(UNITS.length).toBe(111);
+  it('tem a trilha completa (5 seções, 119 unidades) com lições completas', () => {
+    expect(UNITS.length).toBe(119);
     // Fundamentos: 29 unidades no começo da trilha.
-    expect(UNITS.slice(0, 83).every((u) => u.section === 'basics')).toBe(true);
-    expect(UNITS.filter((u) => u.section === 'basics').length).toBe(83);
+    expect(UNITS.slice(0, 91).every((u) => u.section === 'basics')).toBe(true);
+    expect(UNITS.filter((u) => u.section === 'basics').length).toBe(91);
     for (const lv of ['A1', 'A2', 'B1', 'B2']) expect(UNITS.filter((u) => u.level === lv && !u.section).length).toBe(7);
     // Títulos de lição não se repetem na trilha.
     const titles = ALL_UNITS.flatMap((u) => u.lessons.map((l) => l.title));

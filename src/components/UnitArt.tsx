@@ -893,6 +893,82 @@ export function UnitArt({ art }: { art: Unit['art'] }) {
         <circle cx="100" cy="30" r="8" fill="#6FE0BF" />
       </svg>
     );
+  if (art === 'since')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="22" cy="40" r="8" fill="#FFD36E" />
+        <path d="M30 40h58" stroke="#FFFFFF" strokeWidth="4" strokeLinecap="round" strokeDasharray="2 8" />
+        <circle cx="96" cy="40" r="14" fill="#FFFFFF" />
+        <path d="M96 32v8l6 4" stroke="#14295C" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'gym')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="16" y="26" width="10" height="28" rx="3" fill="#FF7A66" />
+        <rect x="28" y="31" width="8" height="18" rx="2" fill="#FFFFFF" />
+        <rect x="36" y="38" width="48" height="5" rx="2.5" fill="#FFFFFF" />
+        <rect x="84" y="31" width="8" height="18" rx="2" fill="#FFFFFF" />
+        <rect x="94" y="26" width="10" height="28" rx="3" fill="#FF7A66" />
+      </svg>
+    );
+  if (art === 'smalltalk')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 18h46a6 6 0 0 1 6 6v18a6 6 0 0 1-6 6H32l-10 8v-8h-8a6 6 0 0 1-6-6V24a6 6 0 0 1 6-6z" fill="#FFFFFF" />
+        <path d="M60 34h40a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6h-4v8l-10-8H60a6 6 0 0 1-6-6V40a6 6 0 0 1 6-6z" fill="#FFD36E" />
+        <circle cx="26" cy="33" r="3" fill="#7a8bb8" /><circle cx="37" cy="33" r="3" fill="#7a8bb8" /><circle cx="48" cy="33" r="3" fill="#7a8bb8" />
+      </svg>
+    );
+  if (art === 'garden')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M30 50h28l-4 16H34z" fill="#FF7A66" />
+        <path d="M44 50V28" stroke="#6FE0BF" strokeWidth="4" strokeLinecap="round" />
+        <path d="M44 38c-10 0-14-8-14-12 8 0 14 4 14 12zM44 32c8 0 12-8 12-12-8 0-12 4-12 12z" fill="#6FE0BF" />
+        <path d="M76 30h18l6 8-6 4H80z" fill="#FFFFFF" />
+        <path d="M100 38c2 4 4 4 6 2M102 44c2 3 4 3 5 1" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'ifclause')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M18 40a12 12 0 0 1 12-12 16 16 0 0 1 30 4 9 9 0 0 1 0 18H22a8 8 0 0 1-4-10z" fill="#FFFFFF" />
+        <path d="M28 56l-3 7M40 56l-3 7M52 56l-3 7" stroke="#6FE0BF" strokeWidth="3" strokeLinecap="round" />
+        <path d="M72 40h12M80 34l6 6-6 6" stroke="#FFFFFF" strokeWidth="3.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M92 52l12-14 12 14z" fill="#FFD36E" />
+        <rect x="96" y="52" width="16" height="12" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'returns')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M20 30h40l-4 34H24z" fill="#FFFFFF" />
+        <path d="M30 30a10 10 0 0 1 20 0" stroke="#FFFFFF" strokeWidth="4" fill="none" />
+        <path d="M78 30a18 18 0 1 1-4 20" stroke="#FFD36E" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M70 22l8 8-10 4" stroke="#FFD36E" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  if (art === 'measure')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="12" y="44" width="76" height="16" rx="3" fill="#FFD36E" />
+        <path d="M22 44v8M32 44v5M42 44v8M52 44v5M62 44v8M72 44v5M82 44v8" stroke="#8a6040" strokeWidth="2" />
+        <rect x="92" y="18" width="16" height="42" rx="3" fill="#FFFFFF" />
+        <path d="M96 26h8M96 34h6M96 42h8M96 50h6" stroke="#7a8bb8" strokeWidth="2" />
+      </svg>
+    );
+  if (art === 'neighbors')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="30" y="12" width="60" height="56" rx="3" fill="#FFFFFF" />
+        <rect x="38" y="20" width="12" height="10" rx="1" fill="#FFD36E" />
+        <rect x="70" y="20" width="12" height="10" rx="1" fill="#7a8bb8" />
+        <rect x="38" y="38" width="12" height="10" rx="1" fill="#7a8bb8" />
+        <rect x="70" y="38" width="12" height="10" rx="1" fill="#FFD36E" />
+        <rect x="54" y="52" width="12" height="16" rx="1" fill="#FF7A66" />
+      </svg>
+    );
   if (art === 'cafe')
     return (
       <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
