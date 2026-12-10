@@ -697,3 +697,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--video .unit-head { background: linear-gradient(150deg, #2d4f8a, #5a85d4); }
 .unit--bills .unit-head { background: linear-gradient(150deg, #6a5a2f, #b09a4e); }
 .unit--thanks .unit-head { background: linear-gradient(150deg, #a2476b, #e07fa0); }
+.unit--perfect .unit-head { background: linear-gradient(150deg, #3a4f8f, #6a85d6); }
+.unit--who .unit-head { background: linear-gradient(150deg, #4a3d8f, #7f6ad6); }
+.unit--both .unit-head { background: linear-gradient(150deg, #2f6a7a, #58aab8); }
+.unit--theater .unit-head { background: linear-gradient(150deg, #7a2f3a, #c0566a); }
+.unit--hospital .unit-head { background: linear-gradient(150deg, #2b6f8f, #58aed0); }
+.unit--interview .unit-head { background: linear-gradient(150deg, #2d3f6a, #5a75b4); }
+.unit--storm .unit-head { background: linear-gradient(150deg, #3a4a5a, #6a8098); }
+.unit--complain .unit-head { background: linear-gradient(150deg, #8a4a2f, #c97a4e); }

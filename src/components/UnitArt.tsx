@@ -1280,6 +1280,79 @@ export function UnitArt({ art }: { art: Unit['art'] }) {
         <path d="M14 14l2 4 4 1-3 2 1 4-4-2-4 2 1-4-3-2 4-1z" fill="#FFD36E" />
       </svg>
     );
+  if (art === 'perfect')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="60" cy="40" r="26" fill="#FFFFFF" />
+        <path d="M60 22v18l12 8" stroke="#2f3f8f" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <path d="M92 18l6 6 12-12" stroke="#FFD36E" strokeWidth="5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    );
+  if (art === 'who')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="30" cy="30" r="9" fill="#FFFFFF" />
+        <path d="M14 60c0-10 7-16 16-16s16 6 16 16z" fill="#FFFFFF" />
+        <path d="M50 40h22" stroke="#FFD36E" strokeWidth="4" strokeLinecap="round" />
+        <path d="M66 32l8 8-8 8" stroke="#FFD36E" strokeWidth="4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <rect x="80" y="24" width="28" height="32" rx="4" fill="#FFFFFF" />
+        <path d="M86 34h16M86 42h12" stroke="#c9d3ef" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'both')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="44" cy="40" r="22" fill="#FFFFFF" opacity=".85" />
+        <circle cx="76" cy="40" r="22" fill="#FFD36E" opacity=".85" />
+        <path d="M60 25a22 22 0 0 1 0 30a22 22 0 0 1 0-30z" fill="#FFFFFF" />
+      </svg>
+    );
+  if (art === 'theater')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 12h92v10H14z" fill="#FFD36E" />
+        <path d="M14 22c10 0 18 20 18 44H14zM106 22c-10 0-18 20-18 44h18z" fill="#FFFFFF" />
+        <circle cx="50" cy="46" r="9" fill="#FFFFFF" opacity=".8" />
+        <circle cx="70" cy="46" r="9" fill="#FFFFFF" opacity=".8" />
+      </svg>
+    );
+  if (art === 'hospital')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="22" y="18" width="76" height="52" rx="4" fill="#FFFFFF" />
+        <rect x="52" y="26" width="16" height="36" rx="2" fill="#ff6b6b" />
+        <rect x="42" y="36" width="36" height="16" rx="2" fill="#ff6b6b" />
+        <path d="M14 70h92" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'interview')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="16" y="22" width="40" height="34" rx="6" fill="#FFFFFF" />
+        <path d="M36 22v-6h-8v6" stroke="#FFFFFF" strokeWidth="3" fill="none" />
+        <path d="M16 36h40" stroke="#c9d3ef" strokeWidth="3" />
+        <circle cx="86" cy="28" r="10" fill="#FFFFFF" />
+        <path d="M70 62c0-10 7-18 16-18s16 8 16 18z" fill="#FFFFFF" />
+        <path d="M84 46l2 8 2-8z" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'storm')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M30 40a14 14 0 0 1 4-27 20 20 0 0 1 38-2 14 14 0 0 1 16 29z" fill="#FFFFFF" />
+        <path d="M62 42l-10 14h10l-8 16 18-20H62l8-10z" fill="#FFD36E" />
+        <path d="M36 48l-4 10M44 50l-4 10M84 48l-4 10" stroke="#cfe6f7" strokeWidth="3" strokeLinecap="round" />
+      </svg>
+    );
+  if (art === 'complain')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 14h64a8 8 0 0 1 8 8v24a8 8 0 0 1-8 8H40l-14 12V54H14a8 8 0 0 1-8-8V22a8 8 0 0 1 8-8z" fill="#FFFFFF" />
+        <text x="40" y="43" fontSize="22" fontWeight="700" fill="#d9534f">!</text>
+        <circle cx="98" cy="50" r="14" fill="#FFD36E" />
+        <path d="M91 50l5 5 9-10" stroke="#FFFFFF" strokeWidth="3" fill="none" strokeLinecap="round" />
+      </svg>
+    );
   if (art === 'cafe')
     return (
       <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
