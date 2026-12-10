@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Icon } from './Icon';
 import { speak, speechSupported, voiceKind } from '../lib/audio';
+import { lookup, type DictEntry } from '../lib/dictionary';
 import { clearHistory, guessDir, lessonExamples, loadHistory, pushHistory, translate, type Dir, type Example, type HistoryItem, type Translation } from '../lib/translate';
 
 const LABEL: Record<Dir, [string, string]> = { 'en-pt': ['Inglês', 'Português'], 'pt-en': ['Português', 'Inglês'] };
@@ -22,6 +23,7 @@ export function Translator({ compact = false }: { compact?: boolean }) {
   const [res, setRes] = useState<Translation | null>(null);
   const [asked, setAsked] = useState<{ q: string; dir: Dir } | null>(null);
   const [failed, setFailed] = useState(false);
+  const [dict, setDict] = useState<DictEntry | null>(null);
   const [examples, setExamples] = useState<Example[]>([]);
   const [history, setHistory] = useState<HistoryItem[]>(() => loadHistory());
   const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -39,13 +41,21 @@ export function Translator({ compact = false }: { compact?: boolean }) {
     setFailed(false);
     setRes(null);
     setAsked({ q: query, dir: d });
+    setDict(null);
     setExamples(lessonExamples(query, d));
-    const r = await translate(query, d);
+    const dictP = lookup(query, d).catch(() => null);
+    void dictP.then((x) => id === run.current && setDict(x));
+    const offline = typeof navigator !== 'undefined' && navigator.onLine === false;
+    const [r, de] = await Promise.all([offline ? Promise.resolve(null) : translate(query, d), dictP]);
     if (id !== run.current) return;
     setBusy(false);
     if (r) {
       setRes(r);
       setHistory(pushHistory({ q: query, dir: d, text: r.text }));
+    } else if (de) {
+      const first = de.lesson ?? (d === 'en-pt' ? de.senses[0]?.text : de.senses[0]?.en) ?? '';
+      if (first) setHistory(pushHistory({ q: query, dir: d, text: first.split(/[,;]/)[0] }));
+      setFailed(true);
     } else setFailed(true);
   };
 
@@ -113,6 +123,7 @@ export function Translator({ compact = false }: { compact?: boolean }) {
                 setFailed(false);
                 setAsked(null);
                 setExamples([]);
+                setDict(null);
                 setAuto(true);
                 inputRef.current?.focus();
               }}
@@ -144,13 +155,53 @@ export function Translator({ compact = false }: { compact?: boolean }) {
             {res.note && <p className="tr-note">{res.note}</p>}
           </div>
         )}
-        {failed && asked && (
+        {failed && asked && !dict && (
           <div className="tr-result tr-fail">
             <p>Não consegui traduzir agora. Confira a internet e tente de novo.</p>
             {examples.length > 0 && <p className="muted">Enquanto isso, veja como a palavra aparece nas lições:</p>}
           </div>
         )}
+        {failed && asked && dict && <p className="tr-offline muted">Sem internet: resultado do dicionário do app. Frases inteiras precisam de conexão.</p>}
       </div>
+
+      {asked && dict && (res || failed || !busy) && (dict.lesson || dict.senses.length > 0) && (
+        <section className={`tr-dict ${failed ? 'main' : ''}`}>
+          <h3 className="tr-h">Dicionário</h3>
+          <div className="tr-dict-card">
+            {asked.dir === 'en-pt' && (
+              <div className="tr-result-row">
+                <p className="tr-head" lang="en">
+                  {dict.head}
+                </p>
+                <SpeakBtn text={dict.head} label={`Ouvir ${dict.head}`} />
+              </div>
+            )}
+            {dict.note && <p className="tr-dict-note muted">{dict.note}</p>}
+            {dict.lesson && (
+              <p className="tr-dict-lesson">
+                <span className="tr-pos">nas lições</span> {dict.lesson}
+              </p>
+            )}
+            <ol className="tr-senses">
+              {dict.senses.map((s, i) =>
+                s.en ? (
+                  <li key={i} className="tr-sense-en">
+                    <span className="tr-en-word" lang="en">
+                      {s.en}
+                    </span>
+                    {s.text && <span className="muted"> {s.text}</span>}
+                    <SpeakBtn text={s.en} label={`Ouvir ${s.en}`} />
+                  </li>
+                ) : (
+                  <li key={i}>
+                    {s.pos && <span className="tr-pos">{s.pos}</span>} {s.text}
+                  </li>
+                ),
+              )}
+            </ol>
+          </div>
+        </section>
+      )}
 
       {asked && examples.length > 0 && (res || failed) && (
         <section className="tr-examples">

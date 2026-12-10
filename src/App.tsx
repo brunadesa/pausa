@@ -118,6 +118,9 @@ function Shell() {
               <p className="muted">Inglês e português, nos dois sentidos. Durante as lições, toque no ícone de tradução no topo da tela.</p>
             </header>
             <Translator />
+            <p className="muted footnote">
+              Dicionário offline: vocabulário das lições e verbetes do Wikcionário e do Wiktionary (pacote @langle/en-pt), licença CC BY-SA 4.0.
+            </p>
           </div>
         )}
         {state.view.name === 'game' && <GameScreen key={state.view.game} game={state.view.game} onExit={() => go('home')} />}

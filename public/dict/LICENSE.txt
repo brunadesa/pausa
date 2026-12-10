@@ -1,0 +1,6 @@
+en-pt.json: dados derivados do pacote @langle/en-pt (https://github.com/stkhat/langle),
+que reúne o Wikcionário e o Wiktionary (via kaikki.org/wiktextract), Wikidata e significados
+escritos por IA. Licença: Creative Commons Atribuição-CompartilhaIgual 4.0 (CC BY-SA 4.0),
+https://creativecommons.org/licenses/by-sa/4.0/
+Alterações: verbetes resumidos (até 5 sentidos), classes gramaticais traduzidas, índice
+português → inglês gerado automaticamente e correções manuais (tools/dict_supp.py).

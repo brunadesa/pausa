@@ -6,6 +6,7 @@ import './styles.css';
 import App from './App';
 import { preloadDictation } from './lib/speech';
 import { preloadVoice } from './lib/audio';
+import { warmDictionary } from './lib/dictionary';
 
 void preloadDictation();
 void preloadVoice();
@@ -18,7 +19,10 @@ try {
   /* iframe de outra origem */
 }
 if (import.meta.env.PROD && !framed && 'serviceWorker' in navigator) {
-  window.addEventListener('load', () => void navigator.serviceWorker.register('./sw.js').catch(() => {}));
+  window.addEventListener('load', () => {
+    void navigator.serviceWorker.register('./sw.js').catch(() => {});
+    warmDictionary(); // fica guardado para o tradutor funcionar sem internet
+  });
 }
 
 createRoot(document.getElementById('root')!).render(
