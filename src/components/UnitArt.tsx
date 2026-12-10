@@ -1207,6 +1207,79 @@ export function UnitArt({ art }: { art: Unit['art'] }) {
         <path d="M100 34c0-6 3-8 6-10" stroke="#7bc96f" strokeWidth="3" fill="none" strokeLinecap="round" />
       </svg>
     );
+  if (art === 'could')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="20" y="22" width="80" height="36" rx="18" fill="#FFFFFF" />
+        <circle cx="38" cy="40" r="9" fill="#7bc96f" />
+        <path d="M34 40l3 3 6-6" stroke="#FFFFFF" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <text x="54" y="45" fontSize="14" fontWeight="700" fill="#2f3f8f">could</text>
+      </svg>
+    );
+  if (art === 'tags')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M14 18h60a8 8 0 0 1 8 8v16a8 8 0 0 1-8 8H38l-12 10V50H14a8 8 0 0 1-8-8V26a8 8 0 0 1 8-8z" fill="#FFFFFF" />
+        <rect x="16" y="30" width="40" height="5" rx="2.5" fill="#c9d3ef" />
+        <circle cx="98" cy="40" r="16" fill="#FFD36E" />
+        <text x="91" y="47" fontSize="20" fontWeight="700" fill="#2f3f8f">?</text>
+      </svg>
+    );
+  if (art === 'maybe')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <circle cx="44" cy="40" r="24" fill="#FFFFFF" />
+        <path d="M44 16a24 24 0 0 1 0 48z" fill="#FFD36E" />
+        <path d="M84 28c0-8 18-8 18 2 0 6-9 7-9 14" stroke="#FFFFFF" strokeWidth="4" fill="none" strokeLinecap="round" />
+        <circle cx="93" cy="54" r="3" fill="#FFFFFF" />
+      </svg>
+    );
+  if (art === 'dentist')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M42 14c8 0 12 4 18 4s10-4 18-4c12 0 16 12 12 26-3 10-6 26-12 26-5 0-6-16-12-16s-7 16-12 16c-6 0-9-16-12-26-4-14 0-26 12-26z" fill="#FFFFFF" />
+        <path d="M50 26c-4 0-6 3-6 7" stroke="#cfe6f7" strokeWidth="3" fill="none" strokeLinecap="round" />
+        <path d="M96 12l3 6 6 1-5 4 1 6-5-3-5 3 1-6-5-4 6-1z" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'camping')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M60 14l38 52H22z" fill="#FFFFFF" />
+        <path d="M60 30l14 36H46z" fill="#2f6a4a" opacity=".5" />
+        <path d="M60 14V8" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+        <path d="M14 66h92" stroke="#FFFFFF" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="98" cy="18" r="7" fill="#FFD36E" />
+      </svg>
+    );
+  if (art === 'video')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <rect x="14" y="14" width="92" height="52" rx="6" fill="#FFFFFF" />
+        <rect x="20" y="20" width="38" height="18" rx="3" fill="#cfe6f7" />
+        <rect x="62" y="20" width="38" height="18" rx="3" fill="#FFD36E" />
+        <rect x="20" y="42" width="38" height="18" rx="3" fill="#c9d3ef" />
+        <rect x="62" y="42" width="38" height="18" rx="3" fill="#7bc96f" />
+      </svg>
+    );
+  if (art === 'bills')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M30 10h48l12 12v50H30z" fill="#FFFFFF" />
+        <path d="M78 10v12h12" fill="#c9d3ef" />
+        <path d="M40 30h30M40 40h40M40 50h22" stroke="#c9d3ef" strokeWidth="4" strokeLinecap="round" />
+        <circle cx="88" cy="60" r="12" fill="#FFD36E" />
+        <path d="M88 53v14M84 57h6a2 2 0 0 1 0 4h-4a2 2 0 0 0 0 4h6" stroke="#8a5a2f" strokeWidth="2" fill="none" />
+      </svg>
+    );
+  if (art === 'thanks')
+    return (
+      <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
+        <path d="M60 66C36 50 22 38 22 26c0-8 6-14 14-14 10 0 16 8 24 16 8-8 14-16 24-16 8 0 14 6 14 14 0 12-14 24-38 40z" fill="#FFFFFF" />
+        <path d="M100 10l2 5 5 1-4 3 1 5-4-3-4 3 1-5-4-3 5-1z" fill="#FFD36E" />
+        <path d="M14 14l2 4 4 1-3 2 1 4-4-2-4 2 1-4-3-2 4-1z" fill="#FFD36E" />
+      </svg>
+    );
   if (art === 'cafe')
     return (
       <svg viewBox="0 0 120 80" className="unit-art" aria-hidden="true">
