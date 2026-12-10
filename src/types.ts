@@ -201,6 +201,7 @@ export type View =
   | { name: 'map' }
   | { name: 'review' }
   | { name: 'profile' }
+  | { name: 'translate' }
   | { name: 'session' }
   | { name: 'result' }
   | { name: 'bonus' }

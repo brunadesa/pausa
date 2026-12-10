@@ -16,6 +16,7 @@ import { BonusScreen } from './screens/BonusScreen';
 import { ReviewScreen } from './screens/ReviewScreen';
 import { ProfileScreen } from './screens/ProfileScreen';
 import { GameScreen } from './screens/GameScreen';
+import { Translator } from './components/Translator';
 
 type Starter = (s: AppState, now: number) => AppState;
 
@@ -110,6 +111,15 @@ function Shell() {
         {view === 'map' && <MapScreen onStart={(id) => begin((s, now) => startLesson(s, id, now))} />}
         {view === 'review' && <ReviewScreen onStart={() => begin((s, now) => startReview(s, now))} />}
         {view === 'profile' && <ProfileScreen />}
+        {view === 'translate' && (
+          <div className="screen translate">
+            <header className="page-head">
+              <h1 className="display">Tradutor</h1>
+              <p className="muted">Inglês e português, nos dois sentidos. Durante as lições, toque no ícone de tradução no topo da tela.</p>
+            </header>
+            <Translator />
+          </div>
+        )}
         {state.view.name === 'game' && <GameScreen key={state.view.game} game={state.view.game} onExit={() => go('home')} />}
         {view === 'session' && <SessionScreen />}
         {view === 'bonus' && <BonusScreen />}

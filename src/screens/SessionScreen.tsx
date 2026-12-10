@@ -7,6 +7,7 @@ import { normalize } from '../lib/answer';
 import { ExerciseView } from '../components/ExerciseView';
 import { Icon } from '../components/Icon';
 import { Sheet } from '../components/Sheet';
+import { Translator } from '../components/Translator';
 
 export function SessionScreen() {
   const { state, update } = useStore();
@@ -14,6 +15,7 @@ export function SessionScreen() {
   const submitRef = useRef<(() => Response) | null>(null);
   const [ready, setReady] = useState(false);
   const [confirmExit, setConfirmExit] = useState(false);
+  const [showTr, setShowTr] = useState(false);
   const continueRef = useRef<HTMLButtonElement>(null);
 
   const onReady = useCallback((fn: (() => Response) | null) => {
@@ -78,6 +80,9 @@ export function SessionScreen() {
             <div className="bar-fill" style={{ width: `${(done / session.items.length) * 100}%` }} />
           </div>
         </div>
+        <button className="icon-btn" onClick={() => setShowTr(true)} aria-label="Abrir tradutor">
+          <Icon name="translate" />
+        </button>
       </header>
 
       <main className="session-body" key={`${session.id}-${session.index}`}>
@@ -146,6 +151,9 @@ export function SessionScreen() {
         )}
       </footer>
 
+      <Sheet open={showTr} onClose={() => setShowTr(false)} title="Tradutor">
+        <Translator compact />
+      </Sheet>
       <Sheet open={confirmExit} onClose={() => setConfirmExit(false)} title="Pausar agora?">
         <p className="muted">Seu progresso está salvo. Quando voltar, você continua deste exercício.</p>
         <div className="stack">

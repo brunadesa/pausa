@@ -5,6 +5,7 @@ const TABS: { name: View['name']; label: string; icon: IconName }[] = [
   { name: 'home', label: 'Início', icon: 'home' },
   { name: 'map', label: 'Trilha', icon: 'map' },
   { name: 'review', label: 'Revisar', icon: 'review' },
+  { name: 'translate', label: 'Traduzir', icon: 'translate' },
   { name: 'profile', label: 'Perfil', icon: 'user' },
 ];
 
