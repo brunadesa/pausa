@@ -673,3 +673,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
   word-break: break-all;
   margin: 8px 0;
 }
+.unit--superlative .unit-head { background: linear-gradient(150deg, #6b4bb3, #a07be0); }
+.unit--someone .unit-head { background: linear-gradient(150deg, #2f5d8a, #5a9fd4); }
+.unit--verbing .unit-head { background: linear-gradient(150deg, #2f3f8f, #5b74d6); }
+.unit--said .unit-head { background: linear-gradient(150deg, #3d4f9a, #7088d9); }
+.unit--wedding .unit-head { background: linear-gradient(150deg, #a2476b, #e07fa0); }
+.unit--laundry .unit-head { background: linear-gradient(150deg, #2b6f8f, #58aed0); }
+.unit--train .unit-head { background: linear-gradient(150deg, #5a4a3a, #a07c5a); }
+.unit--market .unit-head { background: linear-gradient(150deg, #2f7a3a, #6cbf5a); }
