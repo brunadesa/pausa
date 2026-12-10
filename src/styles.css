@@ -705,3 +705,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--interview .unit-head { background: linear-gradient(150deg, #2d3f6a, #5a75b4); }
 .unit--storm .unit-head { background: linear-gradient(150deg, #3a4a5a, #6a8098); }
 .unit--complain .unit-head { background: linear-gradient(150deg, #8a4a2f, #c97a4e); }
+.unit--metoo .unit-head { background: linear-gradient(150deg, #7B6CD9, #B79CF0); }
+.unit--agenda .unit-head { background: linear-gradient(150deg, #3A7BD5, #6FB1FC); }
+.unit--makedo .unit-head { background: linear-gradient(150deg, #D9822B, #F4B860); }
+.unit--get .unit-head { background: linear-gradient(150deg, #2E9E8F, #6BD0B8); }
+.unit--passport .unit-head { background: linear-gradient(150deg, #2D4A7A, #5C86C9); }
+.unit--soccer .unit-head { background: linear-gradient(150deg, #2E8B57, #6CC48D); }
+.unit--decor .unit-head { background: linear-gradient(150deg, #B5735A, #E3A98C); }
+.unit--music .unit-head { background: linear-gradient(150deg, #C2477A, #EE86AE); }
