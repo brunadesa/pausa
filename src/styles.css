@@ -791,3 +791,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--date .unit-head { background: linear-gradient(150deg, #D8637E, #A93E59); }
 .unit--swim .unit-head { background: linear-gradient(150deg, #3D9CD6, #2473A8); }
 .unit--sweets .unit-head { background: linear-gradient(150deg, #E28AA6, #B6607C); }
+.unit--pastperf .unit-head { background: linear-gradient(150deg, #7C8FC9, #4E5E9A); }
+.unit--makelet .unit-head { background: linear-gradient(150deg, #6FC1A0, #3F8E70); }
+.unit--take .unit-head { background: linear-gradient(150deg, #E39A63, #B06A38); }
+.unit--although .unit-head { background: linear-gradient(150deg, #9AA3B8, #666F86); }
+.unit--bike .unit-head { background: linear-gradient(150deg, #5FB3C9, #367F94); }
+.unit--bbq .unit-head { background: linear-gradient(150deg, #E07A5F, #A84B33); }
+.unit--yoga .unit-head { background: linear-gradient(150deg, #B79AD6, #7E63A3); }
+.unit--photo .unit-head { background: linear-gradient(150deg, #7FA7D9, #4B73A8); }
