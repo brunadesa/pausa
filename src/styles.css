@@ -767,3 +767,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--park .unit-head { background: linear-gradient(150deg, #4FB3A0, #2F8775); }
 .unit--elderly .unit-head { background: linear-gradient(150deg, #C9895B, #9C6236); }
 .unit--baby .unit-head { background: linear-gradient(150deg, #7AB8E0, #4D8FBE); }
+.unit--wouldlike .unit-head { background: linear-gradient(150deg, #C98A5E, #9A5F36); }
+.unit--eyes .unit-head { background: linear-gradient(150deg, #4C9FD6, #2F74A8); }
+.unit--still .unit-head { background: linear-gradient(150deg, #8E7CC3, #62539A); }
+.unit--pairs .unit-head { background: linear-gradient(150deg, #E07A5F, #B5533A); }
+.unit--roadtrip .unit-head { background: linear-gradient(150deg, #3E9C8C, #2A7266); }
+.unit--running .unit-head { background: linear-gradient(150deg, #F2A541, #C77B1C); }
+.unit--gadgets .unit-head { background: linear-gradient(150deg, #54627F, #363F55); }
+.unit--volunteer .unit-head { background: linear-gradient(150deg, #D9667B, #A9405A); }
