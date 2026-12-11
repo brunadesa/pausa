@@ -783,3 +783,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--usholidays .unit-head { background: linear-gradient(150deg, #4F6BA8, #33497D); }
 .unit--dinner .unit-head { background: linear-gradient(150deg, #B8775A, #8A5038); }
 .unit--glasses .unit-head { background: linear-gradient(150deg, #56A38C, #367A65); }
+.unit--sosuch .unit-head { background: linear-gradient(150deg, #E0794F, #B4512C); }
+.unit--intens .unit-head { background: linear-gradient(150deg, #5C7FC8, #3B5A9C); }
+.unit--movement .unit-head { background: linear-gradient(150deg, #4FA0A6, #2F7579); }
+.unit--less .unit-head { background: linear-gradient(150deg, #8D7BC2, #64539A); }
+.unit--spa .unit-head { background: linear-gradient(150deg, #7DAE9B, #56876F); }
+.unit--date .unit-head { background: linear-gradient(150deg, #D8637E, #A93E59); }
+.unit--swim .unit-head { background: linear-gradient(150deg, #3D9CD6, #2473A8); }
+.unit--sweets .unit-head { background: linear-gradient(150deg, #E28AA6, #B6607C); }
