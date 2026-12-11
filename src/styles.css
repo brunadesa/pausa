@@ -751,3 +751,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .tr-sense-en .tr-speak { margin: -6px 0; width: 36px; height: 36px; }
 .tr-en-word { font-weight: 800; }
 .footnote { font-size: 0.8rem; }
+.unit--haveto .unit-head { background: linear-gradient(150deg, #C0553A, #EE9670); }
+.unit--howlong .unit-head { background: linear-gradient(150deg, #4B5FC9, #8C9CF0); }
+.unit--call .unit-head { background: linear-gradient(150deg, #2C8C9E, #68C7D6); }
+.unit--rentcar .unit-head { background: linear-gradient(150deg, #3D6E58, #79B596); }
+.unit--library .unit-head { background: linear-gradient(150deg, #7A5233, #B98A5E); }
+.unit--office .unit-head { background: linear-gradient(150deg, #4A5568, #8795AC); }
+.unit--adjorder .unit-head { background: linear-gradient(150deg, #A63F8C, #DD7CC2); }
+.unit--allergy .unit-head { background: linear-gradient(150deg, #B8862B, #E8BD5F); }
