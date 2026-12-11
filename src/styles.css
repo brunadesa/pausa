@@ -799,3 +799,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--bbq .unit-head { background: linear-gradient(150deg, #E07A5F, #A84B33); }
 .unit--yoga .unit-head { background: linear-gradient(150deg, #B79AD6, #7E63A3); }
 .unit--photo .unit-head { background: linear-gradient(150deg, #7FA7D9, #4B73A8); }
+.unit--adjprep .unit-head { background: linear-gradient(150deg, #8C9BD1, #5A69A3); }
+.unit--indirect .unit-head { background: linear-gradient(150deg, #6E9ED6, #3F6FA8); }
+.unit--havedone .unit-head { background: linear-gradient(150deg, #D9A05B, #A66E2E); }
+.unit--have .unit-head { background: linear-gradient(150deg, #E0896B, #AC5A3E); }
+.unit--cruise .unit-head { background: linear-gradient(150deg, #5DA9D6, #3A6EA5); }
+.unit--lostfound .unit-head { background: linear-gradient(150deg, #A3A3C2, #6D6D91); }
+.unit--secondhand .unit-head { background: linear-gradient(150deg, #C98FB0, #94597C); }
+.unit--boardgame .unit-head { background: linear-gradient(150deg, #76B98A, #478A5C); }
