@@ -846,3 +846,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .ref-say { width: 44px; padding: 0 4px !important; }
 .ref-hidden { min-width: 56px; min-height: 34px; border-radius: 10px; border: 2px dashed var(--line); background: var(--paper); color: var(--muted); font-weight: 900; }
 .ref-empty { padding: 16px; margin: 0; }
+.unit--rather .unit-head { background: linear-gradient(150deg, #C49A6C, #8E6A43); }
+.unit--getused .unit-head { background: linear-gradient(150deg, #6FA8C9, #3F7898); }
+.unit--whatever .unit-head { background: linear-gradient(150deg, #A98BD6, #7458A8); }
+.unit--ontime .unit-head { background: linear-gradient(150deg, #E9907A, #C0604C); }
+.unit--classroom .unit-head { background: linear-gradient(150deg, #5C9E8F, #3A7466); }
+.unit--dance .unit-head { background: linear-gradient(150deg, #E07AA0, #B04A74); }
+.unit--snow .unit-head { background: linear-gradient(150deg, #8FB7E0, #5A86B8); }
+.unit--pub .unit-head { background: linear-gradient(150deg, #D9A441, #A87422); }
