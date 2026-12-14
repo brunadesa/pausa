@@ -4,6 +4,18 @@ import { DAY } from '../lib/dates';
 import type { ReviewItem } from '../types';
 import { Icon } from '../components/Icon';
 import { Mascot } from '../components/Mascot';
+import { TablesView } from '../components/TablesView';
+import { useState } from 'react';
+
+type Pane = 'errors' | 'tables';
+const PANE_KEY = 'pausa:review-pane';
+function loadPane(): Pane {
+  try {
+    return localStorage.getItem(PANE_KEY) === 'tables' ? 'tables' : 'errors';
+  } catch {
+    return 'errors';
+  }
+}
 
 function when(item: ReviewItem, now: number): { text: string; kind: 'due' | 'later' | 'done' } {
   if (item.mastered) return { text: 'Dominado', kind: 'done' };
@@ -19,6 +31,37 @@ export function ReviewScreen({ onStart }: { onStart: () => void }) {
   const due = items.filter((i) => !i.mastered && i.due <= now).length;
   const later = items.filter((i) => !i.mastered && i.due > now).length;
   const mastered = items.filter((i) => i.mastered).length;
+  const [pane, setPaneState] = useState<Pane>(loadPane);
+  const setPane = (p: Pane) => {
+    setPaneState(p);
+    try {
+      localStorage.setItem(PANE_KEY, p);
+    } catch {
+      /* sem armazenamento */
+    }
+  };
+
+  const tabs = (
+    <div className="segmented review-tabs" role="tablist" aria-label="Revisar">
+      <button type="button" role="tab" aria-selected={pane === 'errors'} className={pane === 'errors' ? 'on' : ''} onClick={() => setPane('errors')}>
+        Meus erros{due > 0 ? ` (${due})` : ''}
+      </button>
+      <button type="button" role="tab" aria-selected={pane === 'tables'} className={pane === 'tables' ? 'on' : ''} onClick={() => setPane('tables')}>
+        Tabelas
+      </button>
+    </div>
+  );
+
+  if (pane === 'tables')
+    return (
+      <div className="screen review">
+        <header className="page-head">
+          <h1 className="display">Tabelas</h1>
+        </header>
+        {tabs}
+        <TablesView />
+      </div>
+    );
 
   return (
     <div className="screen review">
@@ -28,6 +71,7 @@ export function ReviewScreen({ onStart }: { onStart: () => void }) {
           Cada erro volta em outra frase. A cada acerto, o intervalo aumenta: amanhã, 3 dias, 1 semana, 2 semanas.
         </p>
       </header>
+      {tabs}
 
       <div className="stats-row">
         <div className="stat">

@@ -807,3 +807,39 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--lostfound .unit-head { background: linear-gradient(150deg, #A3A3C2, #6D6D91); }
 .unit--secondhand .unit-head { background: linear-gradient(150deg, #C98FB0, #94597C); }
 .unit--boardgame .unit-head { background: linear-gradient(150deg, #76B98A, #478A5C); }
+
+/* ---------- tabelas de consulta ---------- */
+.review-tabs { margin-top: -6px; }
+.ref-list { display: grid; gap: 18px; }
+.ref-group { display: grid; gap: 8px; }
+.ref-group ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.ref-group-title { font-family: var(--display); font-size: 1.05rem; margin: 0; color: var(--navy); }
+.ref-card { width: 100%; display: flex; align-items: center; gap: 12px; text-align: left; background: #fff; border: 0; border-radius: 16px; padding: 14px 14px 14px 16px; box-shadow: var(--shadow); color: var(--navy); min-height: 64px; }
+.ref-card-text { flex: 1; display: grid; gap: 2px; }
+.ref-card-text strong { font-size: 1rem; color: var(--ink); }
+.ref-count { font-weight: 800; font-size: 0.82rem; color: var(--muted); background: var(--paper); border-radius: 999px; padding: 3px 9px; }
+.ref-detail { display: grid; gap: 14px; }
+.ref-top { display: flex; align-items: center; gap: 8px; margin-left: -8px; }
+.ref-title { font-family: var(--display); font-size: 1.4rem; margin: 0; line-height: 1.15; }
+.ref-top p { margin: 2px 0 0; }
+.ref-tips { background: var(--mint-soft); border-radius: 16px; padding: 4px 14px 4px; }
+.ref-tips-head { width: 100%; display: flex; align-items: center; gap: 8px; background: none; border: 0; padding: 10px 0; font-weight: 800; color: var(--mint-ink); font-size: 0.95rem; text-align: left; }
+.ref-caret { margin-left: auto; font-size: 1.2rem; line-height: 1; }
+.ref-tips ul { margin: 0 0 12px; padding-left: 18px; display: grid; gap: 6px; font-size: 0.94rem; }
+.ref-tools { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.ref-search { flex: 1 1 180px; min-height: 44px; border: 2px solid var(--line); border-radius: 12px; padding: 8px 12px; font: inherit; background: #fff; }
+.ref-search:focus { outline: none; border-color: var(--navy); }
+.ref-test.on { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ref-scroll { overflow-x: auto; background: #fff; border-radius: 16px; box-shadow: var(--shadow); -webkit-overflow-scrolling: touch; }
+.ref-scroll:focus-visible { outline: 3px solid var(--coral); outline-offset: 2px; }
+.ref-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.ref-table thead th { position: sticky; top: 0; background: var(--navy); color: #fff; text-align: left; font-size: 0.78rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.03em; padding: 10px 12px; white-space: nowrap; }
+.ref-table td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: middle; }
+.ref-table td.ref-en { font-weight: 700; color: var(--navy); }
+.ref-table td.ref-first { white-space: nowrap; }
+.ref-table tbody tr:nth-child(even):not(.ref-section) td { background: #fbfaf7; }
+.ref-section th { text-align: left; background: var(--paper); color: var(--coral-ink); font-size: 0.82rem; font-weight: 900; padding: 12px 12px 8px; border-top: 1px solid var(--line); }
+.ref-note { color: var(--muted); font-weight: 700; }
+.ref-say { width: 44px; padding: 0 4px !important; }
+.ref-hidden { min-width: 56px; min-height: 34px; border-radius: 10px; border: 2px dashed var(--line); background: var(--paper); color: var(--muted); font-weight: 900; }
+.ref-empty { padding: 16px; margin: 0; }
