@@ -549,10 +549,13 @@ html[data-motion='reduce'] .burst { display: none; }
 .cat-field { position: relative; flex: 1; min-height: 340px; height: min(56vh, 480px); overflow: hidden; border-radius: var(--radius); background: linear-gradient(#eef2fb, #fff 70%); border: 2px solid var(--line); touch-action: manipulation; }
 .cat-field::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 6px; background: var(--coral-soft); }
 .cat-field.paused .drop { animation-play-state: paused; }
-.drop { position: absolute; top: -56px; min-height: 48px; padding: 8px 6px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--navy); font-weight: 800; font-size: 1rem; line-height: 1.15; box-shadow: 0 3px 0 var(--line); animation: drop-fall linear forwards; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
+.drop { position: absolute; top: -56px; min-height: 48px; padding: 8px 6px; border-radius: 14px; border: 2px solid var(--line); background: #fff; color: var(--navy); font-weight: 800; font-size: 1rem; line-height: 1.15; box-shadow: 0 3px 0 var(--line); animation: drop-fall var(--dur, 5s) linear forwards; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent; }
 .drop--good { border-color: var(--mint-2, var(--mint)); background: var(--mint-soft); animation-play-state: paused; opacity: 0.6; transform: scale(1.08); transition: transform 0.2s, opacity 0.2s; }
 .drop--bad { border-color: var(--coral); background: var(--coral-soft); animation-play-state: paused; }
 @keyframes drop-fall { from { top: -56px; } to { top: 100%; } }
+/* A queda é a mecânica do jogo: continua mesmo com movimento reduzido (só os enfeites param). */
+html[data-motion='reduce'] .drop { animation: drop-fall var(--dur, 5s) linear forwards !important; }
+html[data-motion='reduce'] .drop--good, html[data-motion='reduce'] .drop--bad, html[data-motion='reduce'] .cat-field.paused .drop { animation-play-state: paused !important; }
 .cat-banner { position: absolute; inset: 0; z-index: 2; display: grid; place-content: center; gap: 4px; text-align: center; background: rgba(255, 255, 255, 0.92); animation: pop-in 0.25s ease; }
 .cat-banner span { font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
 .cat-banner strong { font-family: var(--display); font-size: 2.1rem; color: var(--navy); }

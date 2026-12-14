@@ -488,7 +488,7 @@ function CategoryGame({ rounds, sound, onEnd, onQuit }: { rounds: CategoryRound[
               key={it.drop.key}
               lang="en"
               className={`drop drop--${it.state}`}
-              style={{ left: `calc(${(it.lane * 100) / LANES}% + 6px)`, width: `calc(${100 / LANES}% - 12px)`, animationDuration: `${it.dur}ms` }}
+              style={{ left: `calc(${(it.lane * 100) / LANES}% + 6px)`, width: `calc(${100 / LANES}% - 12px)`, ['--dur' as string]: `${it.dur}ms` } as React.CSSProperties}
               onPointerDown={(e) => {
                 e.preventDefault();
                 tap(it);
