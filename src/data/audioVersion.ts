@@ -1,2 +1,2 @@
 // Gerado pelo empacotador de áudio: muda quando as gravações mudam (evita cache velho).
-export const AUDIO_VERSION = 'babc151cd8';
+export const AUDIO_VERSION = 'bcce299423';
