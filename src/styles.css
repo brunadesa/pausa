@@ -854,3 +854,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--dance .unit-head { background: linear-gradient(150deg, #E07AA0, #B04A74); }
 .unit--snow .unit-head { background: linear-gradient(150deg, #8FB7E0, #5A86B8); }
 .unit--pub .unit-head { background: linear-gradient(150deg, #D9A441, #A87422); }
+.unit--hadbetter .unit-head { background: linear-gradient(150deg, #E39A62, #B86A34); }
+.unit--mind .unit-head { background: linear-gradient(150deg, #7FA6D9, #4E74AA); }
+.unit--supposed .unit-head { background: linear-gradient(150deg, #9C8BC9, #6C5A9C); }
+.unit--eachother .unit-head { background: linear-gradient(150deg, #E68AA6, #B85A78); }
+.unit--delay .unit-head { background: linear-gradient(150deg, #6E9BC2, #406E96); }
+.unit--flu .unit-head { background: linear-gradient(150deg, #7CC0B4, #4A9086); }
+.unit--farm .unit-head { background: linear-gradient(150deg, #8DBA6A, #5E8A3E); }
+.unit--surprise .unit-head { background: linear-gradient(150deg, #D98ACB, #A85A9A); }
