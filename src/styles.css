@@ -862,3 +862,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--flu .unit-head { background: linear-gradient(150deg, #7CC0B4, #4A9086); }
 .unit--farm .unit-head { background: linear-gradient(150deg, #8DBA6A, #5E8A3E); }
 .unit--surprise .unit-head { background: linear-gradient(150deg, #D98ACB, #A85A9A); }
+.unit--whocalled .unit-head { background: linear-gradient(150deg, #7E9CCB, #4E6C9B); }
+.unit--gerund .unit-head { background: linear-gradient(150deg, #6FB8D6, #3F88A6); }
+.unit--alsotoo .unit-head { background: linear-gradient(150deg, #8CC4A0, #5A9470); }
+.unit--adopt .unit-head { background: linear-gradient(150deg, #E2A77A, #B2774A); }
+.unit--packing .unit-head { background: linear-gradient(150deg, #E5A464, #B57434); }
+.unit--binge .unit-head { background: linear-gradient(150deg, #8A7FC0, #5A4F90); }
+.unit--stolen .unit-head { background: linear-gradient(150deg, #D9737E, #A9434E); }
+.unit--driving .unit-head { background: linear-gradient(150deg, #7FA7B8, #4F7788); }
