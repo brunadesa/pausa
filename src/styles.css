@@ -878,3 +878,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--helpers .unit-head { background: linear-gradient(150deg, #8CB8C8, #5C8898); }
 .unit--therapy .unit-head { background: linear-gradient(150deg, #A7B3D9, #7783A9); }
 .unit--worldfood .unit-head { background: linear-gradient(150deg, #E3A35A, #B3732A); }
+.unit--aboutto .unit-head { background: linear-gradient(150deg, #9FB0D9, #6F80A9); }
+.unit--keepstop .unit-head { background: linear-gradient(150deg, #7FC2A6, #4F9276); }
+.unit--cantstand .unit-head { background: linear-gradient(150deg, #D9918C, #A9615C); }
+.unit--phoneplan .unit-head { background: linear-gradient(150deg, #7FA8D5, #4F78A5); }
+.unit--guests .unit-head { background: linear-gradient(150deg, #D9B38C, #A9835C); }
+.unit--kidstrip .unit-head { background: linear-gradient(150deg, #8CC8B8, #5C9888); }
+.unit--tattoo .unit-head { background: linear-gradient(150deg, #6E7A8A, #3E4A5A); }
+.unit--late .unit-head { background: linear-gradient(150deg, #E3A07A, #B3704A); }
