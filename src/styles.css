@@ -870,3 +870,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--binge .unit-head { background: linear-gradient(150deg, #8A7FC0, #5A4F90); }
 .unit--stolen .unit-head { background: linear-gradient(150deg, #D9737E, #A9434E); }
 .unit--driving .unit-head { background: linear-gradient(150deg, #7FA7B8, #4F7788); }
+.unit--purpose .unit-head { background: linear-gradient(150deg, #E28A8A, #B25A5A); }
+.unit--asas .unit-head { background: linear-gradient(150deg, #7FB0C8, #4F8098); }
+.unit--whatto .unit-head { background: linear-gradient(150deg, #8E9CD0, #5E6CA0); }
+.unit--wine .unit-head { background: linear-gradient(150deg, #B0657E, #80354E); }
+.unit--crafts .unit-head { background: linear-gradient(150deg, #D6A0B0, #A67080); }
+.unit--helpers .unit-head { background: linear-gradient(150deg, #8CB8C8, #5C8898); }
+.unit--therapy .unit-head { background: linear-gradient(150deg, #A7B3D9, #7783A9); }
+.unit--worldfood .unit-head { background: linear-gradient(150deg, #E3A35A, #B3732A); }
