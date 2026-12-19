@@ -1023,3 +1023,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .exam-list li { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 0.92rem; }
 .exam-pill { font-weight: 900; padding: 3px 10px; border-radius: 999px; background: var(--coral-soft); color: var(--coral-ink); flex: none; }
 .exam-pill.is-pass { background: var(--mint-soft); color: var(--mint-ink); }
+.unit--unless .unit-head { background: linear-gradient(150deg, #7E8BC9, #4E5B99); }
+.unit--even .unit-head { background: linear-gradient(150deg, #C99A6E, #996A3E); }
+.unit--twoobj .unit-head { background: linear-gradient(150deg, #6EB8C9, #3E8899); }
+.unit--go .unit-head { background: linear-gradient(150deg, #7EC99A, #4E996A); }
+.unit--locked .unit-head { background: linear-gradient(150deg, #9A8BC9, #6B5B95); }
+.unit--insurance .unit-head { background: linear-gradient(150deg, #7EA6C9, #4A7B9D); }
+.unit--abroad .unit-head { background: linear-gradient(150deg, #6EC9C0, #3F8F8A); }
+.unit--gaming .unit-head { background: linear-gradient(150deg, #8E7EC9, #5B4B8A); }
