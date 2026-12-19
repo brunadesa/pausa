@@ -1,14 +1,14 @@
-import { Fragment, useState } from 'react';
+import { Fragment, useMemo, useState } from 'react';
 import { useStore } from '../store';
 import { ALL_UNITS, getLesson, isPro } from '../lib/content';
-import { lessonStatus, unitProgress, type LessonStatus } from '../lib/engine';
+import { effectiveStreak, lessonStatus, nextLesson, unitProgress, type LessonStatus } from '../lib/engine';
 import { Icon } from '../components/Icon';
 import { UnitArt } from '../components/UnitArt';
 import { Sheet } from '../components/Sheet';
 import { Bar } from '../components/Bits';
 
 const SECTIONS: Record<string, { n: number; title: string; text: string }> = {
-  basics: { n: 1, title: 'Fundamentos', text: 'Do zero: cumprimentos, alfabeto, números, cores, pronomes, me e myself, artigos e plural, verbo to be, perguntas, conhecer pessoas, small talk, so do I e neither, tag questions, como é?, apresentar o Brasil, pedidos educados, elogiar e agradecer, reclamar com educação, comidas, restaurante, alergias e dietas, cozinha, receitas, supermercado, feira, padaria e café, embalagens e quantidades, trocas e devoluções, roupas, compras, quantidades, alguém e ninguém, both, all e none, dinheiro, banco e cartão, contas da casa, celular e internet, ao telefone, computador, reunião online, mensagens e WhatsApp, redes sociais, entregas, família, meu e seu, descrever pessoas, ordem dos adjetivos, who, which e that, sentimentos, bored ou boring, com as crianças, bebê em casa, cuidar dos pais, reunião na escola, livraria e biblioteca, casa, there is, preposições, tarefas de casa, make ou do, lavanderia e costureira, problemas em casa, decorar a casa, vizinhos e condomínio, alugar e mudar, correios e documentos, animais, corpo, saúde, farmácia, dentista, visita ao hospital, marcar horário, salão e barbearia, pets e veterinário, jardim e plantas, conselhos e regras, imperativo, sugestões e convites, like e would like, look, see e watch, still e anymore, pares que confundem, gonna e wanna, devia ter feito, so e such, very e really, into e across, less e fewer, past perfect, make e let, os usos de take, although e however, good at e afraid of, perguntas indiretas, mandar fazer, os usos de have, prefer e would rather, be used to, whatever e wherever, on time e in time, had better, would you mind, supposed to, each other, be about to, keep e stop, can’t stand, say e tell, each e every, contar em ordem, to e so that, as… as, what to do, quem ligou?, nadar faz bem, also, too e either, have to, opostos, comparações, superlativos, medidas, too e enough, advérbios, escola, profissões, dia no escritório, entrevista de emprego, cidade, direções, emergências, transporte, trem e rodoviária, carro e posto, alugar um carro, táxi e aplicativo, viagem, aeroporto, imigração e alfândega, problemas no hotel, museus e passeios, viagem de carro, corrida e caminhada, eletrônicos, voluntariado, no avião, feriados americanos, jantar na casa de alguém, ótica, condolências, spa, primeiro encontro, natação, sorveteria e doces, bicicleta e patinete, churrasco, yoga e meditação, tirar fotos, cruzeiro, achados e perdidos, brechó e desapego, jogos de tabuleiro, aula de inglês, aula de dança, neve e frio, happy hour, voo atrasado, gripe e resfriado, fim de semana no campo, festa surpresa, plano de celular, visitas em casa, viagem com crianças, tatuagem, chegar atrasada, golpes online, reciclagem, primeiro dia no trabalho, exames, pedir aumento, degustação de vinhos, trabalhos manuais, ajuda em casa, terapia, comida do mundo, adotar um pet, fazer as malas, maratonar séries, celular roubado, autoescola, parque e zoológico, clima, tempestade e calor, praia e verão, natureza, acampar e trilha, hobbies, filmes e música, tocar e cantar, cinema e teatro, convites e fim de semana, opinião, ligar frases, esportes, futebol e torcida, vida saudável, academia, sono e descanso, can e can’t, could e be able to, dias, horas, rotina, presente simples, -ing, gosto de fazer e quero fazer, verbos com partícula, passado contínuo, used to, planos com going to, will, planos marcados, might e maybe, se chover (if), se eu fosse, cuidados pessoais, meses, aniversários, casamentos, Natal e feriados, o passado simples e perguntas no passado, discurso indireto e have you ever, já fiz ou fiz, how long e how far, already, just e yet, os vários get, for e since, next e last, voz passiva.' },
+  basics: { n: 1, title: 'Fundamentos', text: 'Do zero ao básico sólido: gramática essencial e situações do dia a dia, em etapas de 10 unidades.' },
   A1: { n: 2, title: 'Primeiros passos', text: 'Apresentar-se, falar da família e da casa, fazer compras e pedir comida.' },
   A2: { n: 3, title: 'No dia a dia', text: 'Cidade e viagens, tempo livre, clima e restaurantes.' },
   B1: { n: 4, title: 'Conversas de verdade', text: 'Contar histórias, dar opinião e falar de filmes, música e livros.' },
@@ -22,11 +22,157 @@ const STATUS_TEXT: Record<LessonStatus, string> = {
   locked: 'Bloqueada',
 };
 
+type AnyUnit = (typeof ALL_UNITS)[number];
+
+interface Stage {
+  key: string;
+  n: number;
+  /** Seção da trilha (basics, A1… B2 ou pro). */
+  sec: string;
+  units: { unit: AnyUnit; ui: number }[];
+  done: number;
+  total: number;
+}
+
+const STAGE_SIZE = 10;
+const DAY = 86_400_000;
+
+function plural(n: number, one: string, many: string) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
 export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) {
   const { state } = useStore();
   const [openId, setOpenId] = useState<string | null>(null);
   const open = openId ? getLesson(openId) : null;
   const openStatus = openId ? lessonStatus(state, openId) : null;
+  const now = Date.now();
+
+  const next = nextLesson(state);
+  const currentUnitId = next && !isPro(next.unit) ? next.unit.id : null;
+
+  // Etapas: blocos de até 10 unidades, na ordem da trilha, dentro de cada seção.
+  const stages = useMemo(() => {
+    const list: Stage[] = [];
+    let n = 0;
+    ALL_UNITS.forEach((unit, ui) => {
+      if (isPro(unit) && !state.prefs.workTheme) return;
+      const sec = isPro(unit) ? 'pro' : unit.section ?? unit.level;
+      const last = list[list.length - 1];
+      if (!last || last.sec !== sec || (sec !== 'pro' && last.units.length >= STAGE_SIZE)) {
+        list.push({ key: `${sec}-${list.length}`, n: sec === 'pro' ? 0 : ++n, sec, units: [], done: 0, total: 0 });
+      }
+      const st = list[list.length - 1];
+      const p = unitProgress(state, unit.id);
+      st.units.push({ unit, ui });
+      st.done += p.done;
+      st.total += p.total;
+    });
+    return list;
+  }, [state]);
+
+  const currentStage = stages.find((st) => st.units.some((u) => u.unit.id === currentUnitId));
+  const [openStages, setOpenStages] = useState<Set<string>>(() => new Set(currentStage ? [currentStage.key] : []));
+  const toggle = (key: string) =>
+    setOpenStages((prev) => {
+      const nx = new Set(prev);
+      if (nx.has(key)) nx.delete(key);
+      else nx.add(key);
+      return nx;
+    });
+
+  // Painel de progresso.
+  const main = stages.filter((st) => st.sec !== 'pro');
+  const doneAll = main.reduce((a, st) => a + st.done, 0);
+  const totalAll = main.reduce((a, st) => a + st.total, 0);
+  const bySection = ['basics', 'A1', 'A2', 'B1', 'B2', 'pro']
+    .map((sec) => {
+      const sts = stages.filter((st) => st.sec === sec);
+      if (!sts.length) return null;
+      const done = sts.reduce((a, st) => a + st.done, 0);
+      const total = sts.reduce((a, st) => a + st.total, 0);
+      const name = sec === 'basics' ? 'Fundamentos' : sec === 'pro' ? 'Profissional' : `${SECTIONS[sec].title} · ${sec}`;
+      return { sec, name, done, total };
+    })
+    .filter((x): x is { sec: string; name: string; done: number; total: number } => !!x);
+  const daysStudied = Object.values(state.daily).filter((v) => v > 0).length;
+  const streak = effectiveStreak(state, now);
+  const recent = Object.values(state.completedLessons);
+  const last7 = recent.filter((c) => now - c.lastAt < 7 * DAY).length;
+  // Ritmo: fases concluídas pela primeira vez nos últimos 14 dias.
+  const firstTime14 = recent.filter((c) => c.times === 1 && now - c.lastAt < 14 * DAY).length;
+  const perWeek = firstTime14 / 2;
+  const basics = bySection.find((x) => x.sec === 'basics');
+  const target = basics && basics.done < basics.total ? { name: 'os Fundamentos', left: basics.total - basics.done } : { name: 'a trilha', left: totalAll - doneAll };
+  const weeks = perWeek > 0 ? Math.max(1, Math.ceil(target.left / perWeek)) : null;
+  const pct = totalAll ? Math.round((doneAll / totalAll) * 100) : 0;
+
+  const goToCurrent = () => {
+    if (!currentStage || !next) return;
+    setOpenStages((prev) => new Set(prev).add(currentStage.key));
+    setTimeout(() => {
+      const el = document.getElementById(`lesson-${next.lesson.id}`) ?? document.getElementById(`unit-${next.unit.id}`);
+      el?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 60);
+  };
+
+  const renderUnit = (unit: AnyUnit, ui: number) => {
+    const prog = unitProgress(state, unit.id);
+    let coreCount = 0;
+    return (
+      <section key={unit.id} id={`unit-${unit.id}`} className={`unit unit--${unit.art}`} aria-labelledby={`${unit.id}-t`}>
+        <div className="unit-head">
+          <div>
+            <p className="eyebrow light">
+              Unidade {ui + 1} · {isPro(unit) ? 'Profissional' : unit.section ? 'Fundamentos' : unit.level}
+            </p>
+            <h2 id={`${unit.id}-t`} className="unit-title">
+              {unit.title}
+            </h2>
+            <p className="unit-goal">{unit.objective}</p>
+            <div className="unit-prog">
+              <Bar value={prog.done / prog.total} label={`Progresso da unidade ${ui + 1}`} />
+              <span>
+                {prog.done}/{prog.total} fases
+              </span>
+            </div>
+          </div>
+          <UnitArt art={unit.art} />
+        </div>
+
+        <ol className="path">
+          {unit.lessons.map((lesson) => {
+            if (lesson.kind === 'work' && !state.prefs.workTheme) return null;
+            const st = lessonStatus(state, lesson.id);
+            const offset = lesson.kind === 'work' ? 'side' : ['l', 'c', 'r', 'c'][coreCount++ % 4];
+            return (
+              <li key={lesson.id} id={`lesson-${lesson.id}`} className={`node-row pos-${offset}`}>
+                <button
+                  className={`node node--${st} ${lesson.kind === 'work' ? 'node--work' : ''}`}
+                  onClick={() => setOpenId(lesson.id)}
+                  aria-label={`${lesson.title} — ${STATUS_TEXT[st]}${lesson.kind === 'work' ? ', bônus de trabalho' : ''}`}
+                >
+                  <span className="node-circle">
+                    <Icon
+                      name={st === 'done' ? 'check' : st === 'locked' ? 'lock' : lesson.kind === 'work' ? 'briefcase' : 'play'}
+                      size={st === 'next' ? 30 : 24}
+                    />
+                  </span>
+                  <span className="node-label">
+                    <strong>{lesson.title}</strong>
+                    <span className={`node-status s-${st}`}>
+                      {lesson.kind === 'work' ? 'Trabalho · opcional · ' : ''}
+                      {STATUS_TEXT[st]}
+                    </span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ol>
+      </section>
+    );
+  };
 
   return (
     <div className="screen map">
@@ -35,85 +181,118 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
         <p className="muted">Cinco seções, do alfabeto ao inglês com naturalidade.</p>
       </header>
 
-      {ALL_UNITS.map((unit, ui) => {
-        if (isPro(unit) && !state.prefs.workTheme) return null;
-        const prog = unitProgress(state, unit.id);
-        let coreCount = 0;
-        const firstPro = isPro(unit) && !isPro(ALL_UNITS[ui - 1]);
-        const key = (u: (typeof ALL_UNITS)[number]) => u.section ?? u.level;
-        const section = !isPro(unit) && (ui === 0 || key(ALL_UNITS[ui - 1]) !== key(unit)) ? SECTIONS[key(unit)] : null;
-        return (
-          <Fragment key={unit.id}>
-          {section && (
-            <header className={`track-head ${ui === 0 ? 'first' : ''}`}>
-              <p className="eyebrow">
-                Seção {section.n} · {unit.section ? 'Do zero' : unit.level}
-              </p>
-              <h2 className="display">{section.title}</h2>
-              <p className="muted">{section.text}</p>
-            </header>
-          )}
-          {firstPro && (
-            <header className="track-head">
-              <p className="eyebrow">Trilha extra · opcional</p>
-              <h2 className="display">Inglês profissional</h2>
-              <p className="muted">Telefonemas, viagens, reuniões e inglês jurídico. Cada unidade abre sozinha: comece pela que fizer mais sentido hoje.</p>
-            </header>
-          )}
-          <section className={`unit unit--${unit.art}`} aria-labelledby={`${unit.id}-t`}>
-            <div className="unit-head">
-              <div>
-                <p className="eyebrow light">
-                  Unidade {ui + 1} · {isPro(unit) ? 'Profissional' : unit.section ? 'Fundamentos' : unit.level}
-                </p>
-                <h2 id={`${unit.id}-t`} className="unit-title">
-                  {unit.title}
-                </h2>
-                <p className="unit-goal">{unit.objective}</p>
-                <div className="unit-prog">
-                  <Bar value={prog.done / prog.total} label={`Progresso da unidade ${ui + 1}`} />
-                  <span>
-                    {prog.done}/{prog.total} fases
-                  </span>
-                </div>
-              </div>
-              <UnitArt art={unit.art} />
-            </div>
+      <section className="card prog-panel" aria-label="Seu progresso">
+        <div className="prog-top">
+          <div className="prog-ring" style={{ ['--p' as string]: `${pct}` }} aria-hidden="true">
+            <span>{pct}%</span>
+          </div>
+          <div>
+            <p className="eyebrow">Trilha principal</p>
+            <p className="prog-big">
+              <strong>{doneAll}</strong> de {totalAll} fases
+            </p>
+            <p className="muted small">{totalAll - doneAll === 0 ? 'Trilha concluída.' : `Faltam ${totalAll - doneAll} fases.`}</p>
+          </div>
+        </div>
 
-            <ol className="path">
-              {unit.lessons.map((lesson) => {
-                if (lesson.kind === 'work' && !state.prefs.workTheme) return null;
-                const st = lessonStatus(state, lesson.id);
-                const offset = lesson.kind === 'work' ? 'side' : ['l', 'c', 'r', 'c'][coreCount++ % 4];
-                return (
-                  <li key={lesson.id} className={`node-row pos-${offset}`}>
-                    <button
-                      className={`node node--${st} ${lesson.kind === 'work' ? 'node--work' : ''}`}
-                      onClick={() => setOpenId(lesson.id)}
-                      aria-label={`${lesson.title} — ${STATUS_TEXT[st]}${lesson.kind === 'work' ? ', bônus de trabalho' : ''}`}
-                    >
-                      <span className="node-circle">
-                        <Icon
-                          name={st === 'done' ? 'check' : st === 'locked' ? 'lock' : lesson.kind === 'work' ? 'briefcase' : 'play'}
-                          size={st === 'next' ? 30 : 24}
-                        />
-                      </span>
-                      <span className="node-label">
-                        <strong>{lesson.title}</strong>
-                        <span className={`node-status s-${st}`}>
-                          {lesson.kind === 'work' ? 'Trabalho · opcional · ' : ''}
-                          {STATUS_TEXT[st]}
-                        </span>
-                      </span>
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </section>
+        <ul className="prog-sections">
+          {bySection.map((x) => (
+            <li key={x.sec}>
+              <div className="prog-sec-row">
+                <span>{x.name}</span>
+                <span className="muted">
+                  {x.done}/{x.total}
+                </span>
+              </div>
+              <Bar value={x.total ? x.done / x.total : 0} label={`Progresso em ${x.name}`} tone={x.sec === 'basics' ? 'navy' : 'mint'} />
+            </li>
+          ))}
+        </ul>
+
+        <div className="stats-row prog-stats">
+          <div className="stat">
+            <span className="stat-value">{daysStudied}</span>
+            <span className="stat-label">{daysStudied === 1 ? 'dia estudado' : 'dias estudados'}</span>
+          </div>
+          <div className="stat">
+            <span className="stat-value">{streak}</span>
+            <span className="stat-label">{streak === 1 ? 'dia seguido' : 'dias seguidos'}</span>
+          </div>
+          <div className="stat">
+            <span className="stat-value">{last7}</span>
+            <span className="stat-label">fases em 7 dias</span>
+          </div>
+        </div>
+
+        <p className="prog-forecast">
+          {weeks
+            ? `No seu ritmo das últimas duas semanas (${plural(Math.round(perWeek * 10) / 10, 'fase', 'fases')} por semana), você termina ${target.name} em cerca de ${plural(weeks, 'semana', 'semanas')}.`
+            : `Conclua algumas fases nesta semana para ver quando termina ${target.name}.`}
+        </p>
+      </section>
+
+      {stages.map((st, si) => {
+        const prev = stages[si - 1];
+        const section = st.sec !== 'pro' && (!prev || prev.sec !== st.sec) ? SECTIONS[st.sec] : null;
+        const firstPro = st.sec === 'pro' && (!prev || prev.sec !== 'pro');
+        const isOpen = openStages.has(st.key);
+        const complete = st.total > 0 && st.done === st.total;
+        const isCurrent = st === currentStage;
+        const first = st.units[0].ui + 1;
+        const lastU = st.units[st.units.length - 1].ui + 1;
+        return (
+          <Fragment key={st.key}>
+            {section && (
+              <header className={`track-head ${si === 0 ? 'first' : ''}`}>
+                <p className="eyebrow">
+                  Seção {section.n} · {st.sec === 'basics' ? 'Do zero' : st.sec}
+                </p>
+                <h2 className="display">{section.title}</h2>
+                <p className="muted">{section.text}</p>
+              </header>
+            )}
+            {firstPro && (
+              <header className="track-head">
+                <p className="eyebrow">Trilha extra · opcional</p>
+                <h2 className="display">Inglês profissional</h2>
+                <p className="muted">Telefonemas, viagens, reuniões e inglês jurídico. Cada unidade abre sozinha: comece pela que fizer mais sentido hoje.</p>
+              </header>
+            )}
+            <div className={`stage ${isOpen ? 'is-open' : ''} ${complete ? 'is-done' : ''} ${isCurrent ? 'is-current' : ''}`}>
+              <button className="stage-head" aria-expanded={isOpen} aria-controls={`stage-${st.key}`} onClick={() => toggle(st.key)}>
+                <span className="stage-badge" aria-hidden="true">
+                  {complete ? <Icon name="check" size={20} /> : st.sec === 'pro' ? <Icon name="briefcase" size={18} /> : st.n}
+                </span>
+                <span className="stage-info">
+                  <span className="stage-title">
+                    {st.sec === 'pro' ? 'Unidades profissionais' : `Etapa ${st.n}`}
+                    {isCurrent && <span className="stage-tag">Você está aqui</span>}
+                  </span>
+                  <span className="stage-sub">
+                    {first === lastU ? `Unidade ${first}` : `Unidades ${first} a ${lastU}`} · {st.done}/{st.total} fases
+                  </span>
+                  <Bar value={st.total ? st.done / st.total : 0} label={`Progresso da etapa ${st.n}`} />
+                  {!isOpen && <span className="stage-topics">{st.units.map((u) => u.unit.title).join(' · ')}</span>}
+                </span>
+                <span className="stage-chev" aria-hidden="true">
+                  <Icon name="arrow" size={18} />
+                </span>
+              </button>
+              {isOpen && (
+                <div id={`stage-${st.key}`} className="stage-body">
+                  {st.units.map((u) => renderUnit(u.unit, u.ui))}
+                </div>
+              )}
+            </div>
           </Fragment>
         );
       })}
+
+      {currentStage && next && (
+        <button className="btn primary goto-current" onClick={goToCurrent}>
+          <Icon name="play" size={18} /> Ir para onde parei
+        </button>
+      )}
 
       <Sheet open={!!open} onClose={() => setOpenId(null)} title={open?.lesson.title ?? ''}>
         {open && openStatus && (
