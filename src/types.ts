@@ -226,6 +226,13 @@ export interface Prefs {
   speaking: boolean;
 }
 
+/** Cartão de memorização: caixa (0–5), próxima revisão (AAAA-MM-DD) e vezes revisado. */
+export interface CardState {
+  box: number;
+  due: string;
+  seen: number;
+}
+
 export interface AppState {
   version: 1;
   onboarded: boolean;
@@ -243,4 +250,6 @@ export interface AppState {
   view: View;
   stats: { answered: number; correct: number; fixedInReview: number; sessions: number };
   games: GameStats;
+  /** Cartões de memorização das etapas (repetição espaçada). */
+  cards: Record<string, CardState>;
 }

@@ -6,6 +6,9 @@ import { Icon } from '../components/Icon';
 import { UnitArt } from '../components/UnitArt';
 import { Sheet } from '../components/Sheet';
 import { Bar } from '../components/Bits';
+import { CardsView, FichaView } from '../components/StageStudy';
+import { buildStages, stageName, type Stage } from '../lib/stages';
+import { stageMemory } from '../lib/cards';
 
 const SECTIONS: Record<string, { n: number; title: string; text: string }> = {
   basics: { n: 1, title: 'Fundamentos', text: 'Do zero ao básico sólido: gramática essencial e situações do dia a dia, em etapas de 10 unidades.' },
@@ -24,17 +27,6 @@ const STATUS_TEXT: Record<LessonStatus, string> = {
 
 type AnyUnit = (typeof ALL_UNITS)[number];
 
-interface Stage {
-  key: string;
-  n: number;
-  /** Seção da trilha (basics, A1… B2 ou pro). */
-  sec: string;
-  units: { unit: AnyUnit; ui: number }[];
-  done: number;
-  total: number;
-}
-
-const STAGE_SIZE = 10;
 const DAY = 86_400_000;
 
 function plural(n: number, one: string, many: string) {
@@ -52,24 +44,8 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
   const currentUnitId = next && !isPro(next.unit) ? next.unit.id : null;
 
   // Etapas: blocos de até 10 unidades, na ordem da trilha, dentro de cada seção.
-  const stages = useMemo(() => {
-    const list: Stage[] = [];
-    let n = 0;
-    ALL_UNITS.forEach((unit, ui) => {
-      if (isPro(unit) && !state.prefs.workTheme) return;
-      const sec = isPro(unit) ? 'pro' : unit.section ?? unit.level;
-      const last = list[list.length - 1];
-      if (!last || last.sec !== sec || (sec !== 'pro' && last.units.length >= STAGE_SIZE)) {
-        list.push({ key: `${sec}-${list.length}`, n: sec === 'pro' ? 0 : ++n, sec, units: [], done: 0, total: 0 });
-      }
-      const st = list[list.length - 1];
-      const p = unitProgress(state, unit.id);
-      st.units.push({ unit, ui });
-      st.done += p.done;
-      st.total += p.total;
-    });
-    return list;
-  }, [state]);
+  const stages = useMemo(() => buildStages(state), [state]);
+  const [study, setStudy] = useState<{ mode: 'ficha' | 'cards'; stage: Stage } | null>(null);
 
   const currentStage = stages.find((st) => st.units.some((u) => u.unit.id === currentUnitId));
   const [openStages, setOpenStages] = useState<Set<string>>(() => new Set(currentStage ? [currentStage.key] : []));
@@ -278,6 +254,24 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
                   <Icon name="arrow" size={18} />
                 </span>
               </button>
+              {st.done > 0 && (() => {
+                const m = stageMemory(state, st, now);
+                return (
+                  <div className="stage-tools">
+                    <button type="button" className="stage-tool" onClick={() => setStudy({ mode: 'ficha', stage: st })}>
+                      <Icon name="book" size={18} /> Ficha
+                    </button>
+                    <button type="button" className="stage-tool" onClick={() => setStudy({ mode: 'cards', stage: st })}>
+                      <Icon name="brain" size={18} /> Cartões
+                      {m.due > 0 && <span className="stage-due">{m.due}</span>}
+                    </button>
+                    <span className="stage-mem">
+                      Domínio {Math.round(m.mastery * 100)}%
+                      {m.due > 0 ? ` · ${m.due} para hoje` : m.fresh > 0 ? ` · ${m.fresh} novos` : ''}
+                    </span>
+                  </div>
+                );
+              })()}
               {isOpen && (
                 <div id={`stage-${st.key}`} className="stage-body">
                   {st.units.map((u) => renderUnit(u.unit, u.ui))}
@@ -293,6 +287,9 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
           <Icon name="play" size={18} /> Ir para onde parei
         </button>
       )}
+
+      {study?.mode === 'ficha' && <FichaView stage={study.stage} onClose={() => setStudy(null)} />}
+      {study?.mode === 'cards' && <CardsView stages={[study.stage]} title={`Cartões · ${stageName(study.stage)}`} onClose={() => setStudy(null)} />}
 
       <Sheet open={!!open} onClose={() => setOpenId(null)} title={open?.lesson.title ?? ''}>
         {open && openStatus && (

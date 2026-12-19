@@ -5,13 +5,17 @@ import type { ReviewItem } from '../types';
 import { Icon } from '../components/Icon';
 import { Mascot } from '../components/Mascot';
 import { TablesView } from '../components/TablesView';
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
+import { CardsView, FichaView } from '../components/StageStudy';
+import { buildStages, stageName, type Stage } from '../lib/stages';
+import { stageMemory } from '../lib/cards';
 
-type Pane = 'errors' | 'tables';
+type Pane = 'errors' | 'tables' | 'cards';
 const PANE_KEY = 'pausa:review-pane';
 function loadPane(): Pane {
   try {
-    return localStorage.getItem(PANE_KEY) === 'tables' ? 'tables' : 'errors';
+    const v = localStorage.getItem(PANE_KEY);
+    return v === 'tables' || v === 'cards' ? v : 'errors';
   } catch {
     return 'errors';
   }
@@ -41,16 +45,93 @@ export function ReviewScreen({ onStart }: { onStart: () => void }) {
     }
   };
 
+  const stages = useMemo(() => buildStages(state), [state]);
+  const mem = stages.map((st) => ({ st, m: stageMemory(state, st, now) })).filter((x) => x.m.available > 0);
+  const cardsDue = mem.reduce((n, x) => n + x.m.due, 0);
+  const cardsNew = mem.reduce((n, x) => n + x.m.fresh, 0);
+  const [study, setStudy] = useState<{ mode: 'ficha' | 'cards' | 'all'; stage?: Stage } | null>(null);
+  const studyView =
+    study?.mode === 'all' ? (
+      <CardsView stages={mem.map((x) => x.st)} title="Cartões de hoje" onClose={() => setStudy(null)} />
+    ) : study?.mode === 'cards' && study.stage ? (
+      <CardsView stages={[study.stage]} title={`Cartões · ${stageName(study.stage)}`} onClose={() => setStudy(null)} />
+    ) : study?.mode === 'ficha' && study.stage ? (
+      <FichaView stage={study.stage} onClose={() => setStudy(null)} />
+    ) : null;
+
   const tabs = (
     <div className="segmented review-tabs" role="tablist" aria-label="Revisar">
       <button type="button" role="tab" aria-selected={pane === 'errors'} className={pane === 'errors' ? 'on' : ''} onClick={() => setPane('errors')}>
         Meus erros{due > 0 ? ` (${due})` : ''}
+      </button>
+      <button type="button" role="tab" aria-selected={pane === 'cards'} className={pane === 'cards' ? 'on' : ''} onClick={() => setPane('cards')}>
+        Cartões{cardsDue > 0 ? ` (${cardsDue})` : ''}
       </button>
       <button type="button" role="tab" aria-selected={pane === 'tables'} className={pane === 'tables' ? 'on' : ''} onClick={() => setPane('tables')}>
         Tabelas
       </button>
     </div>
   );
+
+  if (pane === 'cards')
+    return (
+      <div className="screen review">
+        <header className="page-head">
+          <h1 className="display">Cartões das etapas</h1>
+          <p className="muted">
+            Cada fase concluída libera cartões com as frases dela. Lembrou, o cartão volta em 1, 3, 7, 15 e 30 dias. Esqueceu, volta amanhã.
+          </p>
+        </header>
+        {tabs}
+        {mem.length === 0 ? (
+          <p className="notice subtle">Conclua sua primeira fase para liberar os cartões.</p>
+        ) : (
+          <>
+            <div className="stats-row">
+              <div className="stat">
+                <span className="stat-value">{cardsDue}</span>
+                <span className="stat-label">para hoje</span>
+              </div>
+              <div className="stat">
+                <span className="stat-value">{cardsNew}</span>
+                <span className="stat-label">novos</span>
+              </div>
+              <div className="stat">
+                <span className="stat-value">{mem.length}</span>
+                <span className="stat-label">{mem.length === 1 ? 'etapa' : 'etapas'}</span>
+              </div>
+            </div>
+            <button type="button" className="btn primary block" onClick={() => setStudy({ mode: 'all' })}>
+              {cardsDue > 0 ? `Revisar os ${cardsDue} cartões de hoje` : cardsNew > 0 ? 'Estudar cartões novos' : 'Abrir cartões'}
+            </button>
+            <ul className="mem-list">
+              {mem.map(({ st, m }) => (
+                <li key={st.key} className="card mem-row">
+                  <div className="mem-info">
+                    <strong>{stageName(st)}</strong>
+                    <span className="muted small">
+                      Domínio {Math.round(m.mastery * 100)}% · {m.due > 0 ? `${m.due} para hoje` : m.fresh > 0 ? `${m.fresh} novos` : 'em dia'}
+                    </span>
+                    <span className="mem-bar" aria-hidden="true">
+                      <span style={{ width: `${Math.round(m.mastery * 100)}%` }} />
+                    </span>
+                  </div>
+                  <div className="mem-actions">
+                    <button type="button" className="stage-tool" onClick={() => setStudy({ mode: 'ficha', stage: st })}>
+                      <Icon name="book" size={18} /> Ficha
+                    </button>
+                    <button type="button" className="stage-tool" onClick={() => setStudy({ mode: 'cards', stage: st })}>
+                      <Icon name="brain" size={18} /> Cartões
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+        {studyView}
+      </div>
+    );
 
   if (pane === 'tables')
     return (
