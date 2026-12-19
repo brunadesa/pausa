@@ -1,3 +1,4 @@
+import { ExamHistory } from '../components/ExamHistory';
 import { useEffect, useState } from 'react';
 import { getCloudStatus, onCloudStatus, type CloudStatus } from '../lib/cloud';
 import { useStore } from '../store';
@@ -220,6 +221,8 @@ export function ProfileScreen() {
           <span className="stat-label">de acertos</span>
         </div>
       </div>
+
+      <ExamHistory />
 
       <section>
         <h2 className="section-title">Conquistas</h2>

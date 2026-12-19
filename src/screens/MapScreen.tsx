@@ -9,6 +9,9 @@ import { Bar } from '../components/Bits';
 import { CardsView, FichaView } from '../components/StageStudy';
 import { buildStages, stageName, type Stage } from '../lib/stages';
 import { stageMemory } from '../lib/cards';
+import { ExamView } from '../components/ExamView';
+import { MonthlyExamCard } from '../components/MonthlyExam';
+import { buildStageExam, PASS, stageComplete } from '../lib/exams';
 
 const SECTIONS: Record<string, { n: number; title: string; text: string }> = {
   basics: { n: 1, title: 'Fundamentos', text: 'Do zero ao básico sólido: gramática essencial e situações do dia a dia, em etapas de 10 unidades.' },
@@ -45,7 +48,7 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
 
   // Etapas: blocos de até 10 unidades, na ordem da trilha, dentro de cada seção.
   const stages = useMemo(() => buildStages(state), [state]);
-  const [study, setStudy] = useState<{ mode: 'ficha' | 'cards'; stage: Stage } | null>(null);
+  const [study, setStudy] = useState<{ mode: 'ficha' | 'cards' | 'exam'; stage: Stage } | null>(null);
 
   const currentStage = stages.find((st) => st.units.some((u) => u.unit.id === currentUnitId));
   const [openStages, setOpenStages] = useState<Set<string>>(() => new Set(currentStage ? [currentStage.key] : []));
@@ -207,6 +210,8 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
         </p>
       </section>
 
+      <MonthlyExamCard />
+
       {stages.map((st, si) => {
         const prev = stages[si - 1];
         const section = st.sec !== 'pro' && (!prev || prev.sec !== st.sec) ? SECTIONS[st.sec] : null;
@@ -256,6 +261,7 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
               </button>
               {st.done > 0 && (() => {
                 const m = stageMemory(state, st, now);
+                const exam = state.exams.stages[st.key];
                 return (
                   <div className="stage-tools">
                     <button type="button" className="stage-tool" onClick={() => setStudy({ mode: 'ficha', stage: st })}>
@@ -265,9 +271,15 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
                       <Icon name="brain" size={18} /> Cartões
                       {m.due > 0 && <span className="stage-due">{m.due}</span>}
                     </button>
+                    {stageComplete(st) && (
+                      <button type="button" className={`stage-tool ${exam && exam.best >= PASS ? 'is-pass' : ''}`} onClick={() => setStudy({ mode: 'exam', stage: st })}>
+                        <Icon name={exam && exam.best >= PASS ? 'check' : 'goal'} size={18} /> Prova
+                      </button>
+                    )}
                     <span className="stage-mem">
                       Domínio {Math.round(m.mastery * 100)}%
                       {m.due > 0 ? ` · ${m.due} para hoje` : m.fresh > 0 ? ` · ${m.fresh} novos` : ''}
+                      {exam ? (exam.best >= PASS ? ` · Prova aprovada (${exam.best}%)` : ` · Prova: ${exam.best}%`) : stageComplete(st) ? ' · Prova liberada' : ''}
                     </span>
                   </div>
                 );
@@ -289,6 +301,9 @@ export function MapScreen({ onStart }: { onStart: (lessonId: string) => void }) 
       )}
 
       {study?.mode === 'ficha' && <FichaView stage={study.stage} onClose={() => setStudy(null)} />}
+      {study?.mode === 'exam' && (
+        <ExamView kind="stage" title={`Prova · ${stageName(study.stage)}`} stageKey={study.stage.key} build={() => buildStageExam(study.stage)} onClose={() => setStudy(null)} />
+      )}
       {study?.mode === 'cards' && <CardsView stages={[study.stage]} title={`Cartões · ${stageName(study.stage)}`} onClose={() => setStudy(null)} />}
 
       <Sheet open={!!open} onClose={() => setOpenId(null)} title={open?.lesson.title ?? ''}>

@@ -33,6 +33,7 @@ export function defaultState(): AppState {
     stats: { answered: 0, correct: 0, fixedInReview: 0, sessions: 0 },
     games: { best: { truefalse: 0, pairs: 0, category: 0, opposites: 0 }, played: 0 },
     cards: {},
+    exams: { stages: {}, history: [] },
   };
 }
 

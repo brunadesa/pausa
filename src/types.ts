@@ -233,6 +233,23 @@ export interface CardState {
   seen: number;
 }
 
+/** Resultado de uma prova (de etapa ou do mês). */
+export interface ExamRecord {
+  kind: 'stage' | 'monthly';
+  /** Chave da etapa, nas provas de etapa. */
+  key?: string;
+  label: string;
+  at: number;
+  score: number;
+  total: number;
+}
+
+export interface ExamState {
+  /** Melhor nota (0–100) de cada etapa e se já foi aprovada (70% ou mais). */
+  stages: Record<string, { best: number; at: number; tries: number }>;
+  history: ExamRecord[];
+}
+
 export interface AppState {
   version: 1;
   onboarded: boolean;
@@ -252,4 +269,5 @@ export interface AppState {
   games: GameStats;
   /** Cartões de memorização das etapas (repetição espaçada). */
   cards: Record<string, CardState>;
+  exams: ExamState;
 }

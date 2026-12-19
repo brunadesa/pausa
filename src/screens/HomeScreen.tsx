@@ -1,3 +1,4 @@
+import { MonthlyExamCard } from '../components/MonthlyExam';
 import { useStore } from '../store';
 import { getLesson } from '../lib/content';
 import { dueItems, pendingItems } from '../lib/srs';
@@ -118,6 +119,8 @@ export function HomeScreen({ onContinue, onQuick, onReview, onSpeak, onGame }: P
           </button>
         )}
       </Card>
+
+      <MonthlyExamCard onlyWhenAvailable />
 
       <section aria-labelledby="quick-title">
         <h2 className="section-title" id="quick-title">

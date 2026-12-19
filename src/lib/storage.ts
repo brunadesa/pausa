@@ -15,6 +15,7 @@ export function hydrate(saved: Partial<AppState> | null): AppState {
     streak: { ...base.streak, ...saved.streak },
     stats: { ...base.stats, ...saved.stats },
     cards: { ...saved.cards },
+    exams: { stages: { ...saved.exams?.stages }, history: [...(saved.exams?.history ?? [])] },
     games: { ...base.games, ...saved.games, best: { ...base.games.best, ...saved.games?.best } },
   };
   if (merged.view.name === 'session' && !merged.activeSession) merged.view = { name: 'home' };
