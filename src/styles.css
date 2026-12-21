@@ -1031,3 +1031,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--insurance .unit-head { background: linear-gradient(150deg, #7EA6C9, #4A7B9D); }
 .unit--abroad .unit-head { background: linear-gradient(150deg, #6EC9C0, #3F8F8A); }
 .unit--gaming .unit-head { background: linear-gradient(150deg, #8E7EC9, #5B4B8A); }
+.unit--futcont .unit-head { background: linear-gradient(150deg, #5B6CF0, #8C7CF6); }
+.unit--thinkso .unit-head { background: linear-gradient(150deg, #3E8E9E, #64B5B0); }
+.unit--wow .unit-head { background: linear-gradient(150deg, #E8774A, #F2A55A); }
+.unit--negq .unit-head { background: linear-gradient(150deg, #7A5AC8, #A783E0); }
+.unit--bookclub .unit-head { background: linear-gradient(150deg, #8A5A44, #B98462); }
+.unit--homeoffice .unit-head { background: linear-gradient(150deg, #3F7BC8, #6AA4E0); }
+.unit--physio .unit-head { background: linear-gradient(150deg, #2E9C7A, #5CC29A); }
+.unit--skincare .unit-head { background: linear-gradient(150deg, #D46F9A, #EBA0BE); }
