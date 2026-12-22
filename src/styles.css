@@ -1047,3 +1047,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--tripplan .unit-head { background: linear-gradient(150deg, #2F8C8C, #5DB8B0); }
 .unit--comedy .unit-head { background: linear-gradient(150deg, #E0604E, #F0936A); }
 .unit--retire .unit-head { background: linear-gradient(150deg, #B07A4A, #D6A270); }
+.unit--simplecont .unit-head { background: linear-gradient(150deg, #4A6FD1, #7B9BEA); }
+.unit--wasgoing .unit-head { background: linear-gradient(150deg, #8F6BBF, #B596DC); }
+.unit--instead .unit-head { background: linear-gradient(150deg, #3A9A8C, #67C0B2); }
+.unit--most .unit-head { background: linear-gradient(150deg, #D0884A, #E8AE70); }
+.unit--pizza .unit-head { background: linear-gradient(150deg, #D9573F, #EE8A5C); }
+.unit--buycar .unit-head { background: linear-gradient(150deg, #4C6E91, #7897BA); }
+.unit--roomservice .unit-head { background: linear-gradient(150deg, #A0763F, #C99E66); }
+.unit--butcher .unit-head { background: linear-gradient(150deg, #B5524E, #D57E72); }
