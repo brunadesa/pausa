@@ -1055,3 +1055,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--buycar .unit-head { background: linear-gradient(150deg, #4C6E91, #7897BA); }
 .unit--roomservice .unit-head { background: linear-gradient(150deg, #A0763F, #C99E66); }
 .unit--butcher .unit-head { background: linear-gradient(150deg, #B5524E, #D57E72); }
+.unit--prepend .unit-head { background: linear-gradient(150deg, #5A7BC9, #89A6E3); }
+.unit--passive2 .unit-head { background: linear-gradient(150deg, #6E5BB8, #9A88D6); }
+.unit--phrasal2 .unit-head { background: linear-gradient(150deg, #3F8F7F, #6CB8A8); }
+.unit--illdo .unit-head { background: linear-gradient(150deg, #C9733F, #E39C66); }
+.unit--callcenter .unit-head { background: linear-gradient(150deg, #4E6A8C, #7B96B5); }
+.unit--renovation .unit-head { background: linear-gradient(150deg, #9A6B3E, #C49466); }
+.unit--fishing .unit-head { background: linear-gradient(150deg, #2F7FA3, #5DA8C7); }
+.unit--networking .unit-head { background: linear-gradient(150deg, #7A5C9E, #A386C2); }
