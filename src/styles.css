@@ -1071,3 +1071,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--jewelry .unit-head { background: linear-gradient(150deg, #A88A3E, #CDB266); }
 .unit--carwash .unit-head { background: linear-gradient(150deg, #3B88B0, #6AAFD0); }
 .unit--vaccine .unit-head { background: linear-gradient(150deg, #4C9A9A, #7CC0C0); }
+.unit--whileduring .unit-head { background: linear-gradient(150deg, #5B7FC4, #89A8E0); }
+.unit--whose .unit-head { background: linear-gradient(150deg, #B5634E, #D58E76); }
+.unit--untilby .unit-head { background: linear-gradient(150deg, #4E8E6A, #7AB792); }
+.unit--hearsay .unit-head { background: linear-gradient(150deg, #8B6BA8, #B096CC); }
+.unit--makeup .unit-head { background: linear-gradient(150deg, #C2577C, #E085A3); }
+.unit--bowling .unit-head { background: linear-gradient(150deg, #4A6AA0, #7894C4); }
+.unit--surf .unit-head { background: linear-gradient(150deg, #2F8FB0, #62B6D2); }
+.unit--escaperoom .unit-head { background: linear-gradient(150deg, #6A5A8C, #9686B4); }
