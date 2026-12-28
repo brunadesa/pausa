@@ -1087,3 +1087,11 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--waterpark .unit-head { background: linear-gradient(150deg, #2E86B8, #64B2DC); }
 .unit--painting .unit-head { background: linear-gradient(150deg, #8E5AA0, #B68AC6); }
 .unit--lostbag .unit-head { background: linear-gradient(150deg, #5E6A78, #8C97A4); }
+.unit--makeexp .unit-head { background: linear-gradient(150deg, #5E7FA8, #8BA6C8); }
+.unit--mean .unit-head { background: linear-gradient(150deg, #7C5E9E, #A48AC2); }
+.unit--turnexp .unit-head { background: linear-gradient(150deg, #3E8C7A, #6FB5A3); }
+.unit--laterearlier .unit-head { background: linear-gradient(150deg, #A0704A, #C69A74); }
+.unit--mealprep .unit-head { background: linear-gradient(150deg, #5C9A4E, #88C07A); }
+.unit--appliance .unit-head { background: linear-gradient(150deg, #56708A, #8299B0); }
+.unit--picnic .unit-head { background: linear-gradient(150deg, #C0584E, #DE877E); }
+.unit--busstop .unit-head { background: linear-gradient(150deg, #D19A2E, #E8BE62); }
