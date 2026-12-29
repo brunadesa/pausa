@@ -1095,3 +1095,10 @@ html[data-motion='reduce'] .game-penalty { display: none; }
 .unit--appliance .unit-head { background: linear-gradient(150deg, #56708A, #8299B0); }
 .unit--picnic .unit-head { background: linear-gradient(150deg, #C0584E, #DE877E); }
 .unit--busstop .unit-head { background: linear-gradient(150deg, #D19A2E, #E8BE62); }
+.unit--react .unit-head { background: linear-gradient(150deg, #E07A5F, #F2CC8F); }
+.unit--bytheway .unit-head { background: linear-gradient(150deg, #3D5A80, #98C1D9); }
+.unit--fillers .unit-head { background: linear-gradient(150deg, #6D597A, #B56576); }
+.unit--reunion .unit-head { background: linear-gradient(150deg, #2A9D8F, #8AB17D); }
+.unit--inlaws .unit-head { background: linear-gradient(150deg, #B5838D, #E5989B); }
+.unit--localtips .unit-head { background: linear-gradient(150deg, #264653, #2A9D8F); }
+.unit--seatmate .unit-head { background: linear-gradient(150deg, #457B9D, #A8DADC); }
